@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  アイツイン｜コラム記事：図面起こしとは（通常のコラム）
+  （3Dスキャンの記事を土台に、キットの build_zumen.py で組み立て・2026-11-28）
+  本文：zumen_body.html／診断ツール：tool_zumen.html／図：figs_zumen.py（img/column-zumen-okoshi-scenes / -methods / -steps.jpg）
+  アイキャッチ：img/column-zumen-okoshi.jpg（ナノバナナで生成して差し替え）
+  ============================================================
+-->
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-56E7E0M452"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // アクセス解析：公開サイト以外（手元の確認）と、「?no_ga=1」で印を付けたブラウザからは送らない（2026-10-23）
+  (function () {
+    var off = !/^(www\.)?i-twin\.co\.jp$/.test(location.hostname);
+    try {
+      var m = location.search.match(/[?&]no_ga=([01])/);
+      if (m) { if (m[1] === '1') localStorage.setItem('itwin_no_ga', '1'); else localStorage.removeItem('itwin_no_ga'); }
+      if (localStorage.getItem('itwin_no_ga') === '1') off = true;
+    } catch (e) {}
+    if (off) window['ga-disable-G-56E7E0M452'] = true;
+  })();
+  gtag('js', new Date());
+
+  gtag('config', 'G-56E7E0M452');
+</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>図面起こしとは？現物・手描き図面・組立図からCAD図面にする方法と費用の決まり方｜アイツイン コラム</title>
+  <meta name="description" content="図面起こしとは、現物や手描きの図面、組立図から、加工に使えるCAD図面を作る作業です。本記事では、出発点ごとの3つの方法と比較、費用が決まる5つの要素、失敗しやすい4つのこと、外注の進め方4ステップを解説。条件から費用の目安が分かる診断ツールつき。">
+  <link rel="canonical" href="https://i-twin.co.jp/column/articles/zumen-okoshi">
+
+  <!-- ◆OGP / Twitter Card -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="アイツイン（i-TWIN）">
+  <meta property="og:title" content="図面起こしとは？現物・手描き図面・組立図からCAD図面にする方法と費用の決まり方">
+  <meta property="og:description" content="図面起こしとは、現物や手描きの図面、組立図から、加工に使えるCAD図面を作る作業です。本記事では、出発点ごとの3つの方法と比較、費用が決まる5つの要素、失敗しやすい4つのこと、外注の進め方4ステップを解説。条件から費用の目安が分かる診断ツールつき。">
+  <meta property="og:url" content="https://i-twin.co.jp/column/articles/zumen-okoshi">
+  <meta property="og:image" content="https://i-twin.co.jp/img/column-zumen-okoshi.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="article:published_time" content="2026-11-30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="図面起こしとは？現物・手描き図面・組立図からCAD図面にする方法と費用の決まり方">
+  <meta name="twitter:description" content="図面起こしとは、現物や手描きの図面、組立図から、加工に使えるCAD図面を作る作業です。本記事では、出発点ごとの3つの方法と比較、費用が決まる5つの要素、失敗しやすい4つのこと、外注の進め方4ステップを解説。条件から費用の目安が分かる診断ツールつき。">
+  <meta name="twitter:image" content="https://i-twin.co.jp/img/column-zumen-okoshi.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style-v2.css">
+  <link rel="stylesheet" href="../../font-noto.css?v=20261121">
+  <link rel="stylesheet" href="../../design-flat.css?v=20261121">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+
+  <!-- ◆構造化データ（Article / JSON-LD） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "図面起こしとは？現物・手描き図面・組立図からCAD図面にする方法と費用の決まり方",
+    "description": "図面起こしとは、現物や手描きの図面、組立図から、加工に使えるCAD図面を作る作業です。本記事では、出発点ごとの3つの方法と比較、費用が決まる5つの要素、失敗しやすい4つのこと、外注の進め方4ステップを解説。条件から費用の目安が分かる診断ツールつき。",
+    "image": "https://i-twin.co.jp/img/column-zumen-okoshi.jpg",
+    "datePublished": "2026-11-30",
+    "dateModified": "2026-11-30",
+    "inLanguage": "ja",
+    "author": {
+      "@type": "Person",
+      "name": "加瀬部 裕紀",
+      "jobTitle": "代表",
+      "url": "https://i-twin.co.jp/company",
+      "worksFor": { "@type": "Organization", "name": "株式会社アイツイン" }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "アイツイン（i-TWIN）",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://i-twin.co.jp/itwin-logo.png"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://i-twin.co.jp/column/articles/zumen-okoshi"
+    }
+  }
+  </script>
+
+  <!-- ◆構造化データ（BreadcrumbList） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://i-twin.co.jp/" },
+      { "@type": "ListItem", "position": 2, "name": "コラム", "item": "https://i-twin.co.jp/column/" },
+      { "@type": "ListItem", "position": 3, "name": "図面起こしとは？現物・手描き図面・組立図からCAD図面にする方法と費用の決まり方", "item": "https://i-twin.co.jp/column/articles/zumen-okoshi" }
+    ]
+  }
+  </script>
+</head>
+<body class="design-flat font-noto">
+
+  <!-- ◆ヘッダー -->
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand-wrap">
+        <a class="brand" href="../../index.html"><img src="../../itwin-logo.png" alt="アイツイン"></a>
+      </div>
+      <button class="nav-toggle" aria-label="メニュー" onclick="document.querySelector('.nav').classList.toggle('open')"><span></span></button>
+      <nav class="nav">
+        <div class="nav-group">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">アイツインについて<i class="nav-caret" aria-hidden="true"></i></button>
+          <div class="nav-menu">
+            <a href="../../index.html#issues">課題</a>
+            <a href="../../index.html#flow">進め方</a>
+            <a href="../../index.html#goal">めざす姿</a>
+            <a href="../../company.html">会社概要</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">デジタルツイン<i class="nav-caret" aria-hidden="true"></i></button>
+          <div class="nav-menu">
+            <a href="../../digital-twin.html">デジタルツインとは</a>
+            <a href="../industries/index.html">業種別活用事例</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">診断ツール<i class="nav-caret" aria-hidden="true"></i></button>
+          <div class="nav-menu">
+            <a href="../../checklist.html">お悩みチェックリスト</a>
+            <a href="../../simulator.html">概算シミュレーション</a>
+          </div>
+        </div>
+        <a class="nav-column" href="../index.html">コラム</a>
+        <a href="../../price.html">料金</a>
+        <a class="btn btn--fill" href="../../contact-v2.html">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ナビ：スマホは大分類をタップで開閉／リンクを押したらメニューを閉じる -->
+  <script>
+  (function () {
+    var nav = document.querySelector('.nav');
+    if (!nav) return;
+    var groups = Array.prototype.slice.call(nav.querySelectorAll('.nav-group'));
+    function closeAll() {
+      groups.forEach(function (g) {
+        g.classList.remove('open');
+        var t = g.querySelector('.nav-trigger');
+        if (t) t.setAttribute('aria-expanded', 'false');
+      });
+    }
+    // 900px以下はホバーが存在しないため、タップで開閉する
+    groups.forEach(function (g) {
+      var trigger = g.querySelector('.nav-trigger');
+      if (!trigger) return;
+      trigger.addEventListener('click', function () {
+        if (window.innerWidth > 900) { trigger.blur(); return; }   // PC幅はホバーに任せ、クリックで残るフォーカスを外す
+        var wasOpen = g.classList.contains('open');
+        closeAll();
+        if (!wasOpen) { g.classList.add('open'); trigger.setAttribute('aria-expanded', 'true'); }
+      });
+      // マウスがグループから離れたら、クリックで残ったフォーカスも解除する（:focus-within の張り付き防止）
+      g.addEventListener('mouseleave', function () {
+        if (window.innerWidth > 900 && document.activeElement === trigger) trigger.blur();
+      });
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { nav.classList.remove('open'); closeAll(); });
+    });
+  })();
+  </script>
+
+  <!-- ◆下層ヒーロー -->
+  <section class="subhero">
+    <div class="wrap">
+      <div class="breadcrumb">
+        <a href="../../index.html">ホーム</a> ／
+        <a href="../index.html">コラム</a> ／
+        <span>図面起こしとは？現物・手描き図面・組立図からCAD図面にする方法と費用の決まり方</span>
+      </div>
+      <h1>図面起こしとは？現物・手描き図面・組立図からCAD図面にする方法と費用の決まり方</h1>
+      <p class="catch">公開日：2026年11月30日</p>
+    </div>
+  </section>
+
+  <!-- ◆本体：記事 -->
+  <section class="section">
+    <div class="wrap">
+      <div class="article-layout"><!-- 本文と右の欄（キットの article_nav.py で入れ直す） -->
+      <div class="article-body article-rich">
+
+        <!-- ◆記事の行き来（一覧・特集・前後の記事。キットの article_nav.py で入れ直す） -->
+        <nav class="article-nav-top" aria-label="記事の行き来">
+          <span class="ant-lists"><a href="../index.html">コラム一覧</a></span>
+          <span class="ant-pager"><a class="ant-prev" href="3d-scan-service.html">‹ 前の記事：3Dスキャンサービスの選び方</a></span>
+        </nav>
+
+        <p class="article-meta"><span class="article-category">設計・図面</span>公開日：2026.11.30</p>
+
+        <figure class="article-figure">
+          <img src="../../img/column-zumen-okoshi.jpg" alt="図面起こしとは。機械部品の現物や手描きの図面から、加工に使えるCAD図面を作るイメージ" width="1376" height="768">
+          <figcaption>図面起こしは、手元に何があるかで、進め方も費用も変わる。</figcaption>
+        </figure>
+
+        <p>
+          「この部品、図面がない」「手描きの図面しか残っていない」「組立図はあるのに、部品ごとの図面を描く時間がない」。製造業では、加工に出したいのに、使える図面が手元にないという場面がよくあります。そこで必要になるのが<strong class="mk">図面起こし</strong>です。
+        </p>
+        <p>
+          ただ、図面起こしは、出発点が現物なのか、紙の図面なのか、組立図なのかで、進め方も費用も大きく変わります。本記事では、機械部品・治具・設備の図面を例に、図面起こしの意味と、出発点ごとの3つの方法、費用が決まる5つの要素、失敗しやすい点、外注するときの進め方を解説します。手元の資料と部品の数から、進め方と費用の目安が分かる診断ツールも用意しました。
+        </p>
+
+        <div class="chapter-sum">
+          <p class="chapter-sum-title">本記事の前提</p>
+          <ul>
+            <li>機械部品・治具・設備の図面を対象にしています</li>
+            <li>費用の金額は、当社の料金を例にしています。金額や点数の数え方は、会社によって違います</li>
+            <li>作業の例は、説明のためのイメージです</li>
+          </ul>
+        </div>
+
+        <div class="chapter-sum chapter-sum--navy">
+          <p class="chapter-sum-title">この記事でわかること</p>
+          <ul>
+            <li>図面起こしと、トレース・CAD化・図面のバラシの違い</li>
+            <li>図面起こしが必要になる5つの場面</li>
+            <li>現物・手描きの図面・組立図から起こす3つの方法と比較</li>
+            <li>図面起こしの費用が決まる5つの要素と、自分の条件での費用の目安</li>
+            <li>失敗しやすい4つのことと、外注するときの進め方4ステップ</li>
+          </ul>
+        </div>
+
+        <!-- ◆目次（本文中の h2 と h3 から自動生成されます） -->
+        <nav class="article-toc" aria-label="目次">
+          <h2>目次</h2>
+          <ol id="toc-list"></ol>
+        </nav>
+
+        <!-- ◆1 -->
+        <h2>図面起こしとは｜トレース・CAD化・図面のバラシとの違い</h2>
+        <p>
+          図面起こしとは、図面がない、または使える形で残っていないものについて、手元にある情報から図面を作る作業です。製造業でいう図面は、多くの場合、加工に使う2Dの機械図面を指します。形と寸法のほかに、寸法の許される差（公差）、材質、表面の仕上げなど、作る人に必要な情報を書き込みます。
+        </p>
+
+        <h3>似た言葉との違い</h3>
+        <p>
+          図面起こしの周りには、似た言葉がいくつもあります。どれも規格で決められた言葉ではなく、仕事の現場での呼び方です。意味や作業の範囲は会社によって違うため、よく使われる意味の例として、おおまかな違いを押さえておきます。
+        </p>
+        <div class="table-scroll">
+          <table class="table-wide">
+            <tr><th>言葉</th><th>主な意味</th><th>出発点</th></tr>
+            <tr><th>図面起こし</th><td>図面のない状態から、図面を作ること全般</td><td>現物・手描きの図面・組立図など</td></tr>
+            <tr><th>トレース</th><td>紙や画像の図面を、CADで描き直すこと</td><td>手描き・紙・PDFの図面</td></tr>
+            <tr><th>CAD化</th><td>紙の図面や現物の形を、CADのデータにすること（2Dも3Dもある）</td><td>紙の図面・測った寸法・3Dスキャンのデータ</td></tr>
+            <tr><th>図面のバラシ</th><td>組立図から、部品ごとの図面（部品図）に分けて描くこと（「バラ図の作成」とも呼ばれる）</td><td>組立図</td></tr>
+          </table>
+        </div>
+        <p>
+          言葉の意味が人によってずれるため、依頼するときは「図面起こしをお願いします」だけでなく、<strong>何から、何を作ってほしいか</strong>を伝えるのが確実です。たとえば「手描きの部品図10枚から、加工に使える2DのCAD図面を作ってほしい」のように伝えます。
+        </p>
+
+        <h3>作るのは「形の写し」ではなく、加工に使える図面</h3>
+        <p>
+          図面起こしで大事なのは、形を写すだけで終わらせないことです。現物を測って分かるのは、今そこにある物の形です。すり減った所や、作ったときの誤差も含まれています。一方、図面に書くのは「本来、どう作るべきか」です。<strong class="mk">今の形を測り、本来の寸法と公差を決めて書く</strong>ところまでが、加工に使える図面起こしです。
+        </p>
+
+        <div class="chapter-sum">
+          <p class="chapter-sum-title">この章のまとめ</p>
+          <ul>
+            <li>図面起こしは、手元の情報から、加工に使える図面を作る作業</li>
+            <li>トレース・CAD化・図面のバラシは、出発点の違いで呼び方が変わる</li>
+            <li>依頼するときは「何から、何を作るか」を伝える</li>
+          </ul>
+        </div>
+
+        <!-- ◆2 -->
+        <h2>図面起こしが必要になる5つの場面</h2>
+        <p>
+          製造業で図面起こしが必要になるのは、多くの場合、次の5つの場面です。
+        </p>
+
+        <figure class="article-figure">
+          <img src="../../img/column-zumen-okoshi-scenes.jpg" alt="図面起こしが必要になる5つの場面。製造中止の部品、古い設備の交換部品、職人が作った治具、試作品の量産、紙だけの図面" width="1376" height="768" loading="lazy">
+          <figcaption>どの場面も「作り直したいのに、加工に出せる図面がない」が出発点になる。</figcaption>
+        </figure>
+
+        <h3>場面1：製造中止の部品を作り直す</h3>
+        <p>
+          設備の部品がメーカーで作られなくなり、買えなくなった場面です。代わりの部品が見つからなければ、現物から図面を起こして作り直します。製造中止への対応の全体は、<a href="parts-discontinued-response.html">部品の製造中止への対応方法</a>で解説しています。
+        </p>
+
+        <h3>場面2：古い設備の交換部品を用意する</h3>
+        <p>
+          長く使っている設備では、図面が見つからない、図面と現物が違う、ということがよくあります。壊れてから慌てないように、よく交換する部品だけでも先に図面にしておくと、止まっている時間を短くできます。
+        </p>
+
+        <h3>場面3：職人が作った治具を、もう1つ作る</h3>
+        <p>
+          現場で作られた治具は、図面がないまま使われていることが多くあります。同じ治具をもう1つ作りたい、作った人が退職する前に残したい、という場面で図面起こしをします。<strong>使っているうちに直した所</strong>も、そのまま図面に残すかどうかを確かめます。
+        </p>
+
+        <h3>場面4：試作品を、量産の図面にする</h3>
+        <p>
+          手作りや3Dプリントで作った試作品は、形はできていても、量産の加工に使える図面がないことがあります。量産の加工方法に合わせて、寸法の基準や公差を決め直して図面にします。
+        </p>
+
+        <h3>場面5：紙の図面しか残っていない</h3>
+        <p>
+          昔の手描きの図面や、コピーをくり返した紙の図面しかない場面です。CADの図面にしておけば、修正や加工先への送付が楽になり、劣化や紛失の心配も減ります。
+        </p>
+
+        <div class="chapter-sum">
+          <p class="chapter-sum-title">この章のまとめ</p>
+          <ul>
+            <li>製造中止の部品、古い設備、職人の治具、試作品、紙の図面の5つが多い</li>
+            <li>壊れる前に、よく交換する部品だけでも図面にしておくと安心</li>
+            <li>現場で直した所を図面に残すかは、使う人と確かめる</li>
+          </ul>
+        </div>
+
+        <!-- ◆3 -->
+        <h2>出発点で変わる、図面起こしの3つの方法</h2>
+        <p>
+          図面起こしの進め方は、手元に何があるかで決まります。出発点は、大きく分けて「現物」「手描き・紙の図面」「組立図」の3つです。
+        </p>
+
+        <figure class="article-figure">
+          <img src="../../img/column-zumen-okoshi-methods.jpg" alt="図面起こしの3つの方法。現物は測定や3Dスキャンで形を取る、手描き・紙の図面はCADで描き直す、組立図は部品ごとの図面に分ける" width="1376" height="768" loading="lazy">
+          <figcaption>出発点が違っても、最後に作るのは加工に使える2Dの図面。</figcaption>
+        </figure>
+
+        <h3>方法1：現物から起こす（測定・3Dスキャン）</h3>
+        <p>
+          図面が何も残っていないときは、現物の形を測るところから始めます。平らな面、穴、円筒が中心の形なら、ノギスなどの測定具で測って図面にできます。曲面が多い形や、大きな物、穴の位置関係が複雑な物は、3Dスキャンで形を取ってから図面にすると、測り漏れが減ります。
+        </p>
+        <p>
+          3Dスキャンで取れるのは、表面の形を表す点の集まり（点群）です。点群には、加工に必要な寸法の基準や公差がないため、そのままでは加工用の図面になりません。目的に合わせて形を整理し、CADのモデルを作ったり、寸法と公差を決めたりして図面にします。データの段階の違いは、<a href="3d-scan-service.html">3Dスキャンサービスの選び方</a>で解説しています。
+        </p>
+
+        <h3>方法2：手描き・紙の図面から起こす（トレース）</h3>
+        <p>
+          手描きや紙の図面があるときは、それを読み取ってCADで描き直します。形を一から測る必要がない分、現物から起こすより手間は少なくなります。ただし、古い図面では、かすれて読めない数字、寸法どうしの食い違い、今と違う書き方の記号が出てくることがあります。<strong>読み取れない所を推定で埋めない</strong>ことが大切です。
+        </p>
+
+        <h3>方法3：組立図から起こす（図面のバラシ）</h3>
+        <p>
+          組立図はできているが、部品ごとの図面がない、という場面です。組立図から部品の形を読み取り、部品ごとの図面（部品図）に分けて描きます。設計の中身は決まっているため、図面を描く工程だけを外に出したいときに使われます。同じ形の部品は、まとめて1枚の図面にして数量を書きます。
+        </p>
+
+        <h3>図面起こしの3つの方法のメリット・デメリット比較一覧</h3>
+        <div class="table-scroll">
+          <table class="table-wide">
+            <tr><th>方法</th><th>向いている場面</th><th>良い点</th><th>気をつける点</th></tr>
+            <tr><th>現物から起こす</th><td>図面が何も残っていない</td><td>現物さえあれば始められる</td><td>測る手間がかかる。すり減りやゆがみも写る</td></tr>
+            <tr><th>手描き・紙の図面から起こす</th><td>古い図面が残っている</td><td>測る手間がなく、元の設計の意図が分かる</td><td>読めない数字や、現物と違う所がある</td></tr>
+            <tr><th>組立図から起こす</th><td>設計は終わっていて、部品図がない</td><td>形と寸法が決まっていて、進めやすい</td><td>組立図に書かれていない寸法は、確認が要る</td></tr>
+          </table>
+        </div>
+        <p>
+          手元に複数の資料があるときは、組み合わせて使います。たとえば、紙の図面を土台にして、現物と違う所だけを測り直すと、両方の弱いところを補えます。
+        </p>
+
+        <div class="chapter-sum">
+          <p class="chapter-sum-title">この章のまとめ</p>
+          <ul>
+            <li>出発点は、現物・手描きや紙の図面・組立図の3つ</li>
+            <li>曲面や大きな物は、3Dスキャンで形を取ると測り漏れが減る</li>
+            <li>読み取れない所は、推定で埋めずに確認する</li>
+          </ul>
+        </div>
+
+        <!-- ◆4 -->
+        <h2>図面起こしの費用が決まる5つの要素</h2>
+        <p>
+          図面起こしの費用は、会社や内容で大きく変わります。金額に幅があるのは、次の5つの要素で手間が変わるためです。
+        </p>
+        <div class="table-scroll">
+          <table class="table-wide">
+            <tr><th>要素</th><th>費用が上がりやすい例</th></tr>
+            <tr><th>1. 出発点</th><td>現物しかない。測る手間や、3Dスキャンの費用が加わる</td></tr>
+            <tr><th>2. 部品の点数</th><td>図面にする部品の数が多い（図面1枚ごとに手間がかかる）</td></tr>
+            <tr><th>3. 形の複雑さ</th><td>曲面が多い、穴や段が多い、寸法の基準が分かりにくい</td></tr>
+            <tr><th>4. 決めることの多さ</th><td>公差やはめあい、材質を新しく決める必要がある</td></tr>
+            <tr><th>5. 欲しいデータ</th><td>2Dの図面に加えて、3Dモデルや組み上げた3Dモデルも要る</td></tr>
+          </table>
+        </div>
+        <p>
+          参考までに、当社の料金では、組立図や紙の図面から部品図を作る場合は10点まで50,000円〜（1点あたり5,000円〜）です。現物から起こす場合は、3Dスキャンの費用（小さい部品で1点20,000円〜）を加えるか、手で測る分の割増をいただきます。金額は税別の目安で、内容を見てお見積りします。
+        </p>
+
+        <h3>見積もりは「点数の数え方」と「含まれるもの」をそろえて比べる</h3>
+        <p>
+          見積もりを比べるときは、まず点数の数え方を確かめます。同じ形の部品を1点と数えるか、左右対称の部品を別に数えるかで、合計が変わります。次に、金額に何が含まれるかをそろえます。<strong class="mk">CADのデータや3Dモデルが付くか、修正は何回まで含むか</strong>で、同じ金額でも中身が違います。
+        </p>
+
+        <div class="chapter-sum">
+          <p class="chapter-sum-title">この章のまとめ</p>
+          <ul>
+            <li>費用は、出発点・点数・形・決めることの多さ・欲しいデータで決まる</li>
+            <li>現物から起こす場合は、測る手間やスキャンの費用が加わる</li>
+            <li>見積もりは、点数の数え方と含まれるものをそろえて比べる</li>
+          </ul>
+        </div>
+
+        <!-- ◆診断ツール（手元の資料・点数・形・大きさ・欲しいものから、進め方と費用の目安を出す。金額は price.html / drawing-service / scan-service と同じ） -->
+        <h2>自分の条件で試す｜図面起こしの進め方と費用の診断ツール</h2>
+        <p>
+          手元にある資料、部品の点数、形、大きさ、欲しいものを選ぶと、向いている進め方、費用の目安、費用が上がりやすい点、依頼のときに用意するものが出ます。金額は当社の料金（税別）による目安です。
+        </p>
+
+        <div class="calc-tool" id="zm-tool">
+          <p class="calc-tool-title">図面起こしの診断（目安）</p>
+          <p class="calc-tool-note">
+            本記事の3つの方法と、当社の料金にもとづく目安です。実際の進め方と金額は、資料や現物の状態、形、必要な精度で変わります。<strong>結果は、金額や仕上がりを保証するものではありません。</strong>資料と写真を見たうえで、お見積りで決まります。
+          </p>
+
+          <p class="calc-h">手元にあるもの</p>
+          <div class="calc-btns" data-b="src"><button type="button" data-v="assy">組立図がある</button><button type="button" data-v="paper">手描き・紙の部品図がある</button><button type="button" data-v="obj">現物しかない</button></div>
+
+          <p class="calc-h">図面にする部品の点数</p>
+          <div class="calc-in">
+            <label>同じ形の部品は1点と数えます<span class="row"><input type="range" id="zm-n-r" min="1" max="40" step="1" value="10"><input type="number" id="zm-n" min="1" max="40" step="1" value="10"><span class="unit">点</span></span></label>
+          </div>
+
+          <p class="calc-h">部品の形</p>
+          <div class="calc-btns" data-b="shape"><button type="button" data-v="simple">平らな面・穴・円筒が中心</button><button type="button" data-v="free">曲面が多い（鋳物・成形品など）</button></div>
+
+          <div data-j="sizebox">
+            <p class="calc-h">部品の大きさ（現物しかない場合）</p>
+            <div class="calc-btns" data-b="size"><button type="button" data-v="s">〜100mm角</button><button type="button" data-v="m">〜300mm角</button><button type="button" data-v="l">〜600mm角</button><button type="button" data-v="xl">それより大きい・設備</button></div>
+          </div>
+
+          <p class="calc-h">欲しいもの</p>
+          <div class="calc-btns" data-b="want"><button type="button" data-v="d2">加工に使う2Dの図面</button><button type="button" data-v="d3">3Dのデータだけ（形の確認・3Dプリント）</button></div>
+
+          <p class="calc-h">結果</p>
+          <table class="calc-out">
+            <tr><th>向いている進め方</th><td data-o="how"></td></tr>
+            <tr><th>費用の目安（税別）</th><td data-o="cost"></td></tr>
+            <tr><th>費用が上がりやすい点</th><td data-o="up"></td></tr>
+            <tr><th>用意するもの</th><td data-o="prep"></td></tr>
+          </table>
+          <p class="calc-tool-note" style="margin:10px 0 0 !important;">料金の詳細は、<a href="../../drawing-service.html">部品図作成</a>と<a href="../../scan-service.html">3Dスキャン</a>のページにあります。</p>
+          <button type="button" class="calc-reset" id="zm-reset">はじめの条件に戻す</button>
+        </div>
+
+        <script>
+        (function () {
+          var root = document.getElementById('zm-tool');
+          if (!root) return;
+          var DEF = { src: 'assy', n: 10, shape: 'simple', size: 'm', want: 'd2' };
+          var S = {}, used = false;
+          var nr = document.getElementById('zm-n-r'), nn = document.getElementById('zm-n');
+          function yen(v) { return v.toLocaleString('ja-JP') + '円〜'; }
+          function out(k, v) { root.querySelectorAll('[data-o="' + k + '"]').forEach(function (e) { e.textContent = v; }); }
+          function sync() {
+            ['src', 'shape', 'size', 'want'].forEach(function (k) {
+              root.querySelectorAll('[data-b="' + k + '"] button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === S[k]); });
+            });
+            nr.value = S.n; nn.value = S.n;
+            root.querySelector('[data-j="sizebox"]').style.display = S.src === 'obj' ? '' : 'none';
+          }
+          // 部品図の料金：10点まで50,000円、11〜30点は1点ごとに＋5,000円、31点以上は個別見積
+          function drawFee(n) {
+            if (n > 30) return '個別にお見積り（31点以上）';
+            var v = n <= 10 ? 50000 : 50000 + 5000 * (n - 10);
+            return yen(v) + (n <= 10 ? '（10点まで）' : '（10点まで50,000円＋5,000円×' + (n - 10) + '点）');
+          }
+          var SCAN = { s: 20000, m: 30000, l: 50000 };
+          function calc() {
+            var src = S.src, n = S.n, free = S.shape === 'free', z = S.size, d2 = S.want === 'd2', how, cost, up = [], prep = [];
+            if (src === 'assy' || src === 'paper') {
+              how = src === 'assy'
+                ? '組立図から部品の形を読み取り、部品ごとの図面に分けて描く（図面のバラシ）'
+                : '手描き・紙の部品図を読み取り、CADで描き直す（トレース）';
+              if (!d2) how += '。3Dのデータは、部品図と一緒に部品単体の3Dモデルとしてお付けできる';
+              cost = '部品図：' + drawFee(n) + (d2 ? '' : '（3Dモデルは追加料金なし）');
+              up.push(src === 'paper' ? '読めない数字や、寸法の食い違いが多い' : '組立図に書かれていない寸法が多い');
+              if (free) up.push('曲面が多く、形を読み取りにくい');
+              up.push('公差やはめあい、材質を新しく決める必要がある');
+              prep.push(src === 'assy' ? '組立図（PDF・CADデータ・紙のどれでも）' : '手描き・紙の図面（スキャンしたPDFや写真でも）');
+            } else {
+              var big = z === 'xl';
+              if (free) {
+                how = '3Dスキャンで形を取る。曲面の多い形は、点群・メッシュ（三角形の面のデータ）での納品が中心で、加工用の図面にするかはご相談';
+              } else if (d2) {
+                how = (z === 's' || z === 'm')
+                  ? 'ノギスなどで測って図面にするか、3Dスキャンで形を取ってから図面にする'
+                  : '3Dスキャンで形を取ってから図面にする';
+              } else {
+                how = '3Dスキャンで形を取り、平らな面・穴・円筒をCADで作り直して3Dモデルにする';
+              }
+              var sc = big ? '大きさによりお見積り（2m×2m程度の設備単体で150,000円〜）' : '1点あたり ' + yen(SCAN[z]);
+              if (free) {
+                cost = '3Dスキャン：' + sc + (d2 ? '。図面にする場合はお見積り' : '');
+              } else if (d2) {
+                cost = '3Dスキャン：' + sc + '＋部品図：' + drawFee(n);
+                if (z === 's' || z === 'm') cost += '。ノギスなどで測る場合は、部品図の料金＋割増（お見積り）';
+              } else {
+                cost = '3Dスキャン：' + sc + '＋3Dモデル（CAD）：1点あたり ' + yen(30000);
+              }
+              if (n > 1 && !big) cost += '。スキャンは点数が多い場合、お見積り';
+              up.push('現物を測る手間（現物から起こす場合に加わる）');
+              if (free) up.push('曲面が多く、CADで作り直す手間が大きい');
+              if (big) up.push('現地でのスキャンと、交通費・宿泊費（実費）');
+              up.push('すり減りやゆがみから、本来の寸法を決める手間');
+              prep.push('現物の写真と、おおよその大きさ');
+              prep.push(big ? '置いてある場所と、作業できる時間帯' : '現物を送れるか（送れる場合は当社でスキャン）');
+            }
+            if (n > 30) up.push('点数が多い（31点以上は個別にお見積り）');
+            prep.push('部品の点数と、相手の部品の情報');
+            prep.push(d2 ? '材質・表面の処理（分かれば）と、欲しいデータの形式' : '3Dのデータの使いみちと、欲しいファイルの形式');
+            prep.push('希望の納期');
+            out('how', how); out('cost', cost); out('up', up.join('／')); out('prep', prep.join('／'));
+          }
+          function touch() {
+            if (!used && typeof gtag === 'function') { used = true; gtag('event', 'calc_use', { tool: 'zumen' }); }
+          }
+          function set(k, v) { S[k] = v; sync(); calc(); touch(); }
+          ['src', 'shape', 'size', 'want'].forEach(function (k) {
+            root.querySelectorAll('[data-b="' + k + '"] button').forEach(function (b) { b.addEventListener('click', function () { set(k, b.dataset.v); }); });
+          });
+          function setN(v) { v = Math.round(+v); if (!(v >= 1)) v = 1; if (v > 40) v = 40; set('n', v); }
+          nr.addEventListener('input', function () { setN(nr.value); });
+          nn.addEventListener('change', function () { setN(nn.value); });
+          document.getElementById('zm-reset').addEventListener('click', function () { for (var k in DEF) S[k] = DEF[k]; sync(); calc(); });
+          for (var k in DEF) S[k] = DEF[k];
+          sync(); calc();
+        })();
+        </script>
+
+        <!-- ◆5 -->
+        <h2>図面起こしで失敗しやすい4つのこと</h2>
+        <p>
+          図面起こしでは、「図面はできたのに、その図面で作った部品が使えない」という失敗が起こります。よくあるのは、次の4つです。
+        </p>
+
+        <h3>失敗1：すり減りやゆがみまで、図面に写してしまう</h3>
+        <p>
+          長く使った部品は、すり減ったり、曲がったりしています。測った値をそのまま図面に書くと、すり減った形の部品ができてしまいます。たとえば、軸の太さを測って19.96mmだったとき、元は20mmで作られていた可能性があります（説明のための例です）。<strong class="mk">測った値と、本来の寸法を分けて考える</strong>ことが大切です。相手の部品の寸法や、使われている規格の寸法と照らし合わせて、本来の値を決めます。
+        </p>
+
+        <h3>失敗2：公差やはめあいが書かれていない</h3>
+        <p>
+          寸法だけの図面では、どこまでの誤差が許されるかが分かりません。軸と穴のように組み合わせる所は、はめあいを書かないと、きつすぎて入らない、ゆるすぎてがたつく、ということが起こります。一つひとつに公差を書かない寸法は、普通公差（JIS B 0405）の等級を図面に指定して、許される差をまとめて決める方法があります。図面のどこに、どの公差を書くかは、部品の使われ方を知る人と一緒に決めます。
+        </p>
+
+        <h3>失敗3：加工の方法を考えずに描き、加工先で作れない</h3>
+        <p>
+          形は正しくても、加工できない、または加工の費用がかさむ図面になることがあります。刃物が届かない角、必要以上に厳しい公差、手に入りにくい材質の指定などです。<strong>どこで、どう加工するか</strong>を想定しながら描くと、加工先とのやり取りが減ります。
+        </p>
+
+        <h3>失敗4：受け取ったデータが、自社のCADや加工先で開けない</h3>
+        <p>
+          CADのデータには、いくつもの形式があります。受け取ったデータが自社のCADで開けない、加工先が求める形式でない、ということも起こります。依頼の前に、2Dの図面ならPDFとCADのデータのどちらが要るか、CADのデータはどの形式がよいかを伝えておきます。
+        </p>
+
+        <div class="chapter-sum">
+          <p class="chapter-sum-title">この章のまとめ</p>
+          <ul>
+            <li>測った値と本来の寸法を分け、すり減りを図面に写さない</li>
+            <li>組み合わせる所には、公差とはめあいを書く</li>
+            <li>加工の方法とデータの形式を、先に考えておく</li>
+          </ul>
+        </div>
+
+        <!-- ◆6 -->
+        <h2>図面起こしを外注するときの進め方4ステップ</h2>
+        <p>
+          図面起こしを外注するときは、次の4つのステップで進めると、手戻りが少なくなります。
+        </p>
+
+        <figure class="article-figure">
+          <img src="../../img/column-zumen-okoshi-steps.jpg" alt="図面起こしを外注する4ステップ。何から何を作るかを決める、資料をそろえて見積もりを取る、読めない寸法を一緒に確認する、受け取った図面を確かめる" width="1376" height="768" loading="lazy">
+          <figcaption>いちばん手戻りが出やすいのは、STEP3の「決めること」のすり合わせ。</figcaption>
+        </figure>
+
+        <h3>STEP1：何から、何を作るかを決める</h3>
+        <p>
+          出発点（現物・紙の図面・組立図）と、欲しいもの（加工用の2D図面、3Dモデルなど）を決めます。図面にする部品の範囲も決めます。設備まるごとではなく、交換する部品だけでよいことも多くあります。
+        </p>
+
+        <h3>STEP2：資料をそろえて、見積もりを取る</h3>
+        <p>
+          依頼先に渡すものをそろえます。一部でも、あるものは全部渡すと、早く正確になります。
+        </p>
+        <ul>
+          <li>手元の図面（組立図・手描きの図面・古い図面の写真やPDF）</li>
+          <li>現物の写真と、おおよその大きさ・点数</li>
+          <li>相手の部品や、組み付く所の情報</li>
+          <li>材質・表面の処理（分かれば）と、想定している加工先・加工方法</li>
+          <li>欲しいデータの形式と、希望の納期</li>
+        </ul>
+
+        <h3>STEP3：読み取れない寸法と、決めることを一緒に確認する</h3>
+        <p>
+          作図の途中で、読めない寸法、資料どうしの食い違い、新しく決める必要がある公差が出てきます。依頼先にまとめて質問してもらい、使う側が答えます。<strong class="mk">推定で決めた寸法が、そのまま図面に残らないようにする</strong>ことが、このステップの目的です。
+        </p>
+
+        <h3>STEP4：受け取った図面を確かめて、加工に出す</h3>
+        <p>
+          受け取った図面は、加工に出す前に確かめます。主な寸法が現物や組立図と合っているか、組み合わせる所に公差が書かれているか、材質と数量が正しいか、データが開けるかを見ます。最初の1個を作ったら、組み付けて確かめてから、残りを作ると安心です。
+        </p>
+
+        <div class="chapter-sum">
+          <p class="chapter-sum-title">この章のまとめ</p>
+          <ul>
+            <li>何から何を作るかと、図面にする範囲を最初に決める</li>
+            <li>手元の資料は、一部でも全部渡す</li>
+            <li>読めない寸法は一緒に決め、受け取った図面は加工の前に確かめる</li>
+          </ul>
+        </div>
+
+        <!-- ◆FAQ -->
+        <h2>図面起こしのよくある質問</h2>
+
+        <h3>図面起こしの相場は、どのくらいですか</h3>
+        <p>
+          会社によって、図面1枚ごと、作業時間ごと、一式など、金額の決め方が違うため、一概には言えません。比べるときは、出発点と点数、形の複雑さ、含まれるもの（CADのデータ、3Dモデル、修正の回数）をそろえます。当社の目安は、上の診断ツールで、手元の資料と点数を選ぶと確かめられます。
+        </p>
+
+        <h3>図面起こしには、何日くらいかかりますか</h3>
+        <p>
+          点数、資料の状態、読めない寸法の確認にかかる時間で変わります。確認の返事を待つ時間も日数に入るため、質問にすぐ答えられる人を決めておくと早く進みます。当社の部品図の作成は、最短で1週間が目安です。
+        </p>
+
+        <h3>図面起こしを自社でやるには、何が必要ですか</h3>
+        <p>
+          ノギスやマイクロメーターなどの測定具、CAD、機械製図の決まり（JIS B 0001「機械製図」と、関連する製図の規格）の知識、そして作図の時間が必要です。形を測るだけなら難しくありませんが、本来の寸法や公差を決めるところで経験が要ります。<strong>簡単な部品は自社で、公差の判断が要る部品や点数の多い仕事は外注で</strong>と分ける方法もあります。
+        </p>
+
+        <h3>起こした図面は、そのまま加工先に出せますか</h3>
+        <p>
+          寸法・公差・材質・表面の処理・数量が書かれていれば、加工先に出せます。ただ、現物から起こした図面は、本来の寸法を推定した所が残ることがあります。最初の1個を作って組み付け、問題がなければ残りを作ると安心です。
+        </p>
+
+        <!-- ◆7 -->
+        <h2>アイツインの図面起こし｜形を取るところから強度計算まで</h2>
+        <p>
+          アイツインでは、機械部品・治具・設備の図面起こしをお引き受けしています。現物・手描きの図面・組立図のどこからでも始められ、図面のあとの強度計算や改造の設計まで、同じ窓口で続けて進められます。
+        </p>
+
+        <h3>現物・手描きの図面・組立図のどこからでも</h3>
+        <p>
+          組立図や手描き・紙の部品図からは、加工に使える2Dの部品図を作ります（<a href="../../drawing-service.html">部品図作成の料金</a>）。図面が残っていない部品は、<a href="../../scan-service.html">3Dスキャン</a>で形を取ってから図面にできます。読み取れない寸法は推定で書かず、「要確認」としてまとめてお問い合わせします。
+        </p>
+
+        <h3>部品の3Dモデルも、一緒にお渡しします</h3>
+        <p>
+          部品図と一緒に、部品単体の3Dモデル（STEP形式）を、形の確認用として追加料金なしでお付けします。社内での打ち合わせや、加工先への説明に使えます。
+        </p>
+
+        <h3>図面のあとの、強度計算や改造の設計まで</h3>
+        <p>
+          図面ができれば、部品や架台の強度を計算で確かめられます。「図面のない架台に、設備を追加したい」という場合も、形を取るところから<a href="../../strength-service.html">強度計算</a>まで続けてお引き受けします。
+        </p>
+
+        <h3>まずは写真と図面の有無から、お気軽にご相談ください</h3>
+        <p>
+          「この部品の図面を作りたい」という段階で構いません。現物の写真と、手元にある資料、おおよその点数をお送りいただければ、進め方とお見積りをお出しします。ご相談とお見積りは無料です。
+        </p>
+        <div class="section-more"><a class="btn btn--fill" href="../../contact-v2.html?topic=design&amp;items=%E3%80%90%E5%9B%B3%E9%9D%A2%E8%B5%B7%E3%81%93%E3%81%97%E3%80%91">図面起こしについて相談する</a></div>
+
+        <!-- ◆まとめ -->
+        <h2>まとめ</h2>
+        <p>
+          図面起こしは、手元の情報から、加工に使える図面を作る作業です。出発点が現物なのか、手描き・紙の図面なのか、組立図なのかで、進め方も費用も変わります。費用は、出発点・点数・形・決めることの多さ・欲しいデータで決まり、見積もりは点数の数え方と含まれるものをそろえて比べます。
+        </p>
+        <p>
+          そして、図面起こしで一番大事なのは、<strong class="mk">今の形を写すだけでなく、本来の寸法と公差を決めて書くこと</strong>です。まずは診断ツールで、手元の資料と部品の数を選んで、進め方と費用の目安を確かめてみてください。
+        </p>
+
+        <p style="font-size:0.85rem;color:var(--ink-soft);">
+          参考<br>
+          ・JIS B 0001（機械製図）<br>
+          ・JIS B 0405（普通公差－第1部：個々に公差の指示がない長さ寸法及び角度寸法に対する公差）<br>
+          ・JIS B 0401-1（製品の幾何特性仕様（GPS）－長さに関わるサイズ公差のISOコード方式－第1部：サイズ公差，サイズ差及びはめあいの基礎）<br>
+          ・JIS B 0401-2（同 第2部：穴及び軸の許容差並びに基本サイズ公差クラスの表）
+        </p>
+
+        <div class="article-cta">
+          図面のない部品や、紙の図面しか残っていない設備でお困りのことはありませんか。3Dスキャン・図面起こしから強度計算まで、同じ窓口でご相談いただけます。
+          <p style="text-align:center;margin-top:14px;"><a class="btn btn--fill" href="../../contact-v2.html?topic=design&amp;items=%E3%80%90%E5%9B%B3%E9%9D%A2%E8%B5%B7%E3%81%93%E3%81%97%E3%80%91">図面起こしについて相談する</a></p>
+        </div>
+
+        <!-- ◆サービスの詳細ページへ（キットの article_nav.py で入れ直す） -->
+        <p class="svc-line">現物・手描きの図面・組立図からの図面起こしをご依頼いただけます。<a href="../../drawing-service.html">部品図作成（図面のバラシ）の料金を見る ›</a></p>
+
+        <!-- ◆記事下部：一覧に戻る＋関連記事 -->
+        <div class="article-footer-nav">
+          <p><a class="btn btn--outline" href="../index.html">← コラム一覧に戻る</a></p>
+
+          <!-- ◆この記事を書いた人（キットの article_nav.py で入れ直す） -->
+          <div class="author-box">
+            <img src="../../profile.jpg" alt="加瀬部 裕紀" width="72" height="72" loading="lazy">
+            <div>
+              <p class="ab-h">この記事を書いた人</p>
+              <p class="ab-name">株式会社アイツイン 代表　加瀬部 裕紀</p>
+              <p class="ab-text">製造業に15年在籍し、設備の保全と設計の両方を経験。現場と同じ目線で、計算・設計のお手伝いや、省力化・デジタルツインの導入を支援しています。</p>
+              <p class="ab-link"><a href="../../company.html">会社概要・代表メッセージ ›</a></p>
+            </div>
+          </div>
+
+          <h3 style="margin-top:36px;">関連記事</h3>
+          <div class="related-articles">
+            <div class="column-card">
+              <div class="column-card-body">
+                <p class="column-date">2026.11.18</p>
+                <h3><a href="3d-scan-service.html">3Dスキャンサービスの選び方｜料金が決まる要素と、点群・CAD・図面の違い</a></h3>
+                <p class="column-excerpt">スキャンの方法と精度の目安、点群・メッシュ・CAD・図面の違いを解説します。</p>
+              </div>
+            </div>
+            <div class="column-card">
+              <div class="column-card-body">
+                <p class="column-date">2026.11.03</p>
+                <h3><a href="parts-discontinued-response.html">部品の製造中止（EOL）への対応方法5つ｜代替品の選び方・最終購入数の計算・予防策</a></h3>
+                <p class="column-excerpt">最終購入・代替品・現物からの作り直しなど、製造中止への5つの対応を解説します。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <aside class="col-side" aria-label="記事の案内">
+        <div class="cs-box">
+          <p class="cs-h">特集から探す</p>
+          <ul class="cs-hubs"><li><a href="../design/index.html"><b>自動化設備の設計ノート</b><span>強度計算・選定の方法と計算ツール</span></a></li><li><a href="../shikumi/index.html"><b>AIで作る 現場の仕組みノート</b><span>ラズパイとAIで現場の困りごとを解く</span></a></li><li><a href="../industries/index.html"><b>業種別デジタルツイン活用</b><span>金属加工・食品・樹脂成形など8業種</span></a></li></ul>
+          <p class="cs-pager"><a href="3d-scan-service.html">‹ 前の記事</a></p>
+          <p class="cs-more"><a class="cs-sub" href="../index.html">コラム一覧</a></p>
+        </div>
+        <div class="cs-box cs-ask">
+          <p class="cs-h">図面起こしのご依頼</p>
+          <p class="cs-ask-text">組立図・手描きの図面・現物のどこからでも、加工に使える部品図を作ります（オンライン・全国対応）。</p>
+          <style>.cs-ask .cs-price{margin:0 0 8px!important;padding:8px 12px;background:#eef1f5;border-radius:4px;font-size:.82rem;line-height:1.5}.cs-ask .cs-price span{display:block}.cs-ask .cs-price small{font-size:.76rem;color:#5a6270}.cs-ask .cs-price b{display:block;text-align:right;color:var(--navy);font-size:1.1rem}.col-side .cs-price-btn{display:block;text-align:center;padding:8px 10px;font-size:.88rem;margin:0 0 8px;white-space:normal}</style>
+          <p class="cs-price"><span>部品図の作成<small>（組立図・紙の図面から・10点まで）</small></span><b>50,000円〜</b></p>
+          <p class="cs-price"><span>3Dスキャン<small>（〜100mm角の部品）</small></span><b>20,000円〜</b></p>
+          <a class="btn btn--outline cs-price-btn" href="../../drawing-service.html">料金の詳細を見る</a>
+          <a class="btn btn--fill cs-cta" href="../../contact-v2.html?topic=design&amp;items=%E3%80%90%E5%9B%B3%E9%9D%A2%E8%B5%B7%E3%81%93%E3%81%97%E3%80%91">図面起こしを相談する</a>
+        </div>
+        <div class="cs-box">
+          <p class="cs-h">新着のコラム</p>
+          <ul class="cs-rank cs-pick"><li><a href="robot-hand-gripping-force.html"><img src="../../img/thumb-column-gripping-force.jpg" alt="" width="80" height="45"><span>把持力（はじりょく）とは？保持力との違いと計算方法・ハンドの選び方</span></a></li></ul>
+        </div>
+        <div class="cs-box">
+          <p class="cs-h">今日のおすすめコラム</p>
+          <ul class="cs-rank cs-pick" data-today-pick><li><a href="raspberry-pi-manufacturing.html"><img src="../../img/thumb-column-raspberry-pi.jpg" alt="" width="80" height="45"><span>ラズパイの製造業での使い方</span></a></li></ul>
+          <script src="../col-list.js?v=20261125" defer></script>
+        </div>
+        <div class="cs-box">
+          <p class="cs-h">今日の現場のあるある</p>
+          <div class="aruaru" data-cat="genba"></div>
+          <script src="../aruaru.js?v=20261117" defer></script>
+        </div>
+        <script>
+        (function () {
+          var s = document.currentScript.parentNode;
+          s.addEventListener('click', function (e) {
+            var a = e.target.closest('a');
+            if (a && typeof gtag === 'function') gtag('event', 'side_click', { link: a.getAttribute('href') });
+          });
+          // 欄が画面より高いときは、欄の下の端が画面の下に来たところで止める
+          function fit() { s.style.top = Math.min(92, window.innerHeight - s.offsetHeight - 16) + 'px'; }
+          window.addEventListener('resize', fit); window.addEventListener('load', fit); fit();
+        })();
+        </script>
+      </aside>
+      </div><!-- /article-layout -->
+    </div>
+  </section>
+
+  <!-- 目次の自動生成（本文中の h2 と h3 を拾ってリンクを作る。h3 は直前の h2 の下に入れ子で並べる） -->
+  <script>
+  (function () {
+    var body = document.querySelector('.article-body');
+    var tocList = document.getElementById('toc-list');
+    if (!body || !tocList) return;
+    var headings = Array.prototype.slice.call(body.querySelectorAll('h2, h3')).filter(function (h) {
+      return !h.closest('.article-toc') && !h.closest('.article-footer-nav'); // 目次自身と関連記事の見出しは除外
+    });
+    var currentSub = null;
+    headings.forEach(function (h, i) {
+      if (!h.id) h.id = 'section-' + (i + 1);
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent;
+      li.appendChild(a);
+      if (h.tagName === 'H2') {
+        tocList.appendChild(li);
+        currentSub = document.createElement('ol');
+        li.appendChild(currentSub);
+      } else if (currentSub) {
+        currentSub.appendChild(li);
+      }
+    });
+    // h3 を持たない h2 の空の入れ子を片付ける
+    Array.prototype.slice.call(tocList.querySelectorAll('ol')).forEach(function (ol) {
+      if (!ol.children.length) ol.parentNode.removeChild(ol);
+    });
+  })();
+  </script>
+
+  <!-- ◆フッター -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <p class="footer-name">アイツイン</p>
+          <p>デジタルツインで、工場を変える。<br>人手不足を、今いる人で乗り越える。</p>
+        </div>
+        <div class="footer-nav">
+          <div>
+            <h4>サイトメニュー</h4>
+            <ul>
+              <li><a href="../../index.html#issues">課題</a></li>
+              <li><a href="../../index.html#flow">進め方</a></li>
+              <li><a href="../../index.html#steps">続けるほど強くなる</a></li>
+              <li><a href="../../index.html#goal">めざす姿</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>ご案内</h4>
+            <ul>
+              <li><a href="../../index.html#trial">無料相談</a></li>
+              <li><a href="../../company.html">会社概要</a></li>
+              <li><a href="../../price.html">料金</a></li>
+              <li><a href="../index.html">コラム</a></li>
+              <li><a href="../../contact-v2.html">お問い合わせ</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>お問い合わせ</h4>
+            <ul>
+              <li>山口県山口市小郡令和１丁目１番１号 維新ホール１F Megriba</li>
+              <li>お問い合わせは<a class="footer-inline-link" href="../../contact-v2.html">お問い合わせフォーム</a>から承ります（お急ぎの方には、お電話で折り返しご連絡します）</li>
+              <li>返信：平日 9:00–17:00</li>
+            </ul>
+          </div>
+          <div class="footer-line">
+            <h4>公式LINE</h4>
+            <a class="footer-line-qr" href="https://line-transport-diagnosis.y1234527.workers.dev/go/hp-footer" target="_blank" rel="noopener">
+              <img src="../../img/line-qr-footer.png" alt="アイツイン公式LINEアカウント 友だち追加QRコード" width="152" height="152">
+            </a>
+            <p class="footer-line-caption">「アイツイン現場シミュレーション」<br>を友だち追加</p>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p class="data-note">※ 取得・生成したデータの取り扱いは、契約時に双方で取り決めます。</p>
+        © 2026 株式会社アイツイン（アイツイン / i-TWIN）
+        <p class="legal-links"><a href="../../privacy-policy.html">プライバシーポリシー</a>　<a href="../../terms.html">利用規約</a></p>
+      </div>
+    </div>
+  </footer>
+
+<!-- ◆問い合わせへの入口の記録（キットの article_nav.py で入れ直す） -->
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || typeof gtag !== 'function') return;
+    var h = a.getAttribute('href') || '';
+    // 2026-11-23：料金ページ・サービスの詳細ページへのリンクも記録する（price_click）
+    var name = h.indexOf('contact') >= 0 ? 'contact_click'
+             : /^\.\.\/\.\.\/(price|[a-z-]+-service)\.html/.test(h) ? 'price_click' : '';
+    if (!name) return;
+    var p = a.closest('.tool-cta') ? 'tool_cta' : a.closest('.col-side') ? 'side' : a.closest('.article-cta') ? 'article_cta'
+          : a.closest('.site-header') ? 'header' : a.closest('.site-footer') ? 'footer' : 'body';
+    gtag('event', name, { place: p, article: location.pathname.split('/').pop().replace('.html', '') });
+  });
+})();
+</script>
+<!-- ◆読んだところの記録（キットの article_nav.py で入れ直す） -->
+<script>
+(function () {
+  var body = document.querySelector('.article-body');
+  if (!body) return;
+  var hs = body.querySelectorAll('h2'), end = hs[hs.length - 1];
+  hs.forEach(function (h) { if (h.textContent.trim().indexOf('まとめ') === 0) end = h; });
+  var art = location.pathname.split('/').pop().replace('.html', ''), half = false, done = false;
+  function send(name) { if (typeof gtag === 'function') gtag('event', name, { article: art }); }
+  function check() {
+    var vh = window.innerHeight, r = body.getBoundingClientRect();
+    if (!half && vh - r.top >= r.height / 2) { half = true; send('read_half'); }
+    if (!done && end && end.getBoundingClientRect().top < vh) { done = true; send('read_end'); }
+    if (half && done) window.removeEventListener('scroll', check);
+  }
+  window.addEventListener('scroll', check, { passive: true });
+})();
+</script>
+<!-- ◆アイキャッチの傾き（キットの article_nav.py で入れ直す） -->
+<script src="../eye-tilt.js" defer></script>
+</body>
+</html>
