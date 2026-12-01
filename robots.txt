@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+User-agent: Googlebot-Image
+Disallow: /img/line-qr
+Allow: /
+
 Sitemap: https://i-twin.co.jp/sitemap.xml
