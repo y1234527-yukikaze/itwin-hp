@@ -391,6 +391,8 @@
       .pr-side { position: static; }
     }
   </style>
+  <!-- 2026-12-03 料金一覧のカードにイラストを追加（SEOの助言）。見た目はここに書く（style-v2.css は古いものが残るため） -->
+  <style>.price-sum .ps-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;margin:0 0 6px;border-radius:4px;background:#fff}</style>
 </head>
 <body class="design-flat font-noto">
 
@@ -487,16 +489,16 @@
       <h2 class="price-sum-h">ご依頼の例と料金の目安</h2>
       <p class="price-note">近いご依頼を押すと、詳しい説明に移動します。</p>
       <div class="price-sum">
-        <a href="#design"><span class="ps-cat">設計・図面</span><span class="ps-name">組立図から部品図を作る（10点まで）</span><span class="ps-price">50,000円〜</span><span class="ps-sub">納期は最短1週間</span></a>
-        <a href="#design"><span class="ps-cat">強度検証</span><span class="ps-name">架台・治具の強度計算（計算書・3Dモデル付き）</span><span class="ps-price">50,000円〜</span><span class="ps-sub">結果の速報は最短2〜3日</span></a>
-        <a href="#machine-design"><span class="ps-cat">機械設計</span><span class="ps-name">設計の代打（時間単位）</span><span class="ps-price">1時間5,000円〜</span><span class="ps-sub">1日8時間なら40,000円〜</span></a>
-        <a href="#gripper-jaw"><span class="ps-cat">機械設計</span><span class="ps-name">ワークの形に合わせた把持爪の設計</span><span class="ps-price">30,000円〜</span><span class="ps-sub">データ（STL・STEP）まで。作製は外注・別料金</span></a>
-        <a href="#scan"><span class="ps-cat">3Dスキャン</span><span class="ps-name">部品のスキャン（〜100mm角から）</span><span class="ps-price">20,000円〜</span><span class="ps-sub">点群・メッシュの納品まで</span></a>
-        <a href="#scan"><span class="ps-cat">3Dスキャン</span><span class="ps-name">設備単体のスキャン（2m×2m程度）</span><span class="ps-price">150,000円〜</span><span class="ps-sub">点群・メッシュの納品まで</span></a>
-        <a href="#scan"><span class="ps-cat">3Dスキャン</span><span class="ps-name">スキャンからの3Dモデル（CAD）化</span><span class="ps-price">+30,000円〜</span><span class="ps-sub">平らな面・穴・円筒が中心の形</span></a>
-        <a href="#shikumi"><span class="ps-cat">仕組みづくり・AI</span><span class="ps-name">ラズパイの試作・現場での確かめ</span><span class="ps-price">200,000円〜</span><span class="ps-sub">機材費は実費・ご相談は無料</span></a>
-        <a href="#shikumi"><span class="ps-cat">研修</span><span class="ps-name">AIで仕組みを作る社内研修（半日）</span><span class="ps-price">100,000円〜</span><span class="ps-sub">オンライン・出張のどちらも可</span></a>
-        <a href="#partner"><span class="ps-cat">伴走支援</span><span class="ps-name">3ヶ月の伴走支援（1クール目）</span><span class="ps-price">600,000円〜</span><span class="ps-sub">2クール目以降は400,000円〜</span></a>
+        <a href="#design"><img class="ps-img" src="img/price-card-01.jpg" alt="組立図から部品図を作るイラスト" width="480" height="270"><span class="ps-cat">設計・図面</span><span class="ps-name">組立図から部品図を作る（10点まで）</span><span class="ps-price">50,000円〜</span><span class="ps-sub">納期は最短1週間</span></a>
+        <a href="#design"><img class="ps-img" src="img/price-card-02.jpg" alt="架台の強度計算のイラスト" width="480" height="270"><span class="ps-cat">強度検証</span><span class="ps-name">架台・治具の強度計算（計算書・3Dモデル付き）</span><span class="ps-price">50,000円〜</span><span class="ps-sub">結果の速報は最短2〜3日</span></a>
+        <a href="#machine-design"><img class="ps-img" src="img/price-card-03.jpg" alt="CADの画面と時計のイラスト" width="480" height="270"><span class="ps-cat">機械設計</span><span class="ps-name">設計の代打（時間単位）</span><span class="ps-price">1時間5,000円〜</span><span class="ps-sub">1日8時間なら40,000円〜</span></a>
+        <a href="#gripper-jaw"><img class="ps-img" src="img/price-card-04.jpg" alt="ワークの形に合わせた把持爪のイラスト" width="480" height="270"><span class="ps-cat">機械設計</span><span class="ps-name">ワークの形に合わせた把持爪の設計</span><span class="ps-price">30,000円〜</span><span class="ps-sub">データ（STL・STEP）まで。作製は外注・別料金</span></a>
+        <a href="#scan"><img class="ps-img" src="img/price-card-05.jpg" alt="部品を3Dスキャンするイラスト" width="480" height="270"><span class="ps-cat">3Dスキャン</span><span class="ps-name">部品のスキャン（〜100mm角から）</span><span class="ps-price">20,000円〜</span><span class="ps-sub">点群・メッシュの納品まで</span></a>
+        <a href="#scan"><img class="ps-img" src="img/price-card-06.jpg" alt="設備を3Dスキャンするイラスト" width="480" height="270"><span class="ps-cat">3Dスキャン</span><span class="ps-name">設備単体のスキャン（2m×2m程度）</span><span class="ps-price">150,000円〜</span><span class="ps-sub">点群・メッシュの納品まで</span></a>
+        <a href="#scan"><img class="ps-img" src="img/price-card-07.jpg" alt="点群から3Dモデルを作るイラスト" width="480" height="270"><span class="ps-cat">3Dスキャン</span><span class="ps-name">スキャンからの3Dモデル（CAD）化</span><span class="ps-price">+30,000円〜</span><span class="ps-sub">平らな面・穴・円筒が中心の形</span></a>
+        <a href="#shikumi"><img class="ps-img" src="img/price-card-08.jpg" alt="ラズパイとカメラの試作のイラスト" width="480" height="270"><span class="ps-cat">仕組みづくり・AI</span><span class="ps-name">ラズパイの試作・現場での確かめ</span><span class="ps-price">200,000円〜</span><span class="ps-sub">機材費は実費・ご相談は無料</span></a>
+        <a href="#shikumi"><img class="ps-img" src="img/price-card-09.jpg" alt="社内研修の部屋のイラスト" width="480" height="270"><span class="ps-cat">研修</span><span class="ps-name">AIで仕組みを作る社内研修（半日）</span><span class="ps-price">100,000円〜</span><span class="ps-sub">オンライン・出張のどちらも可</span></a>
+        <a href="#partner"><img class="ps-img" src="img/price-card-10.jpg" alt="3ヶ月の伴走支援のイラスト" width="480" height="270"><span class="ps-cat">伴走支援</span><span class="ps-name">3ヶ月の伴走支援（1クール目）</span><span class="ps-price">600,000円〜</span><span class="ps-sub">2クール目以降は400,000円〜</span></a>
       </div>
       <p class="price-sum-more"><a href="#price-faq">料金についてよくあるご質問</a><a href="#order">発注の流れ</a></p>
 

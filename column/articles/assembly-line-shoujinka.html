@@ -703,6 +703,39 @@
         <!-- ◆サービスの詳細ページへ（キットの article_nav.py で入れ直す） -->
         <p class="svc-line">組み立てラインの治具・架台の設計をご依頼いただけます。<a href="../../design-service.html">設計の外注（設計の代打・治具・架台）の料金を見る ›</a></p>
 
+        <!-- ◆記事の下の案内（特集の記事・新着・おすすめ・あるある。キットの article_nav.py で入れ直す） -->
+        <div class="col-more" aria-label="記事の案内">
+          <style>.col-more{--cs-blue:#2f80ed;margin:40px 0 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}@media (min-width:760px){.col-more{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.col-more .cm-wide{grid-column:1 / -1}}.col-more .cs-series{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.col-more .cs-rank a{height:100%}.col-more a{color:var(--ink)!important;text-decoration:none!important;border-bottom:0!important;background-image:none!important}.col-more .cs-pager a,.col-more .cs-more a{color:var(--ink-soft)!important}.col-more .cs-pager .cs-next{color:var(--cs-blue)!important}.col-more .cs-series a:hover,.col-more .cs-rank a:hover span{color:var(--cs-blue)!important}</style>
+        <div class="cs-box cm-wide">
+          <p class="cs-h">特集から探す</p>
+          <ul class="cs-hubs"><li><a href="../design/index.html"><b>自動化設備の設計ノート</b><span>強度計算・選定の方法と計算ツール</span></a></li><li><a href="../shikumi/index.html"><b>AIで作る 現場の仕組みノート</b><span>ラズパイとAIで現場の困りごとを解く</span></a></li><li><a href="../industries/index.html"><b>業種別デジタルツイン活用</b><span>金属加工・食品・樹脂成形など8業種</span></a></li></ul>
+          <p class="cs-pager"><a href="manufacturing-system-integration.html">‹ 前の記事</a><a class="cs-next" href="parts-discontinued-response.html">次の記事 ›</a></p>
+          <p class="cs-more"><a class="cs-sub" href="../index.html">コラム一覧</a></p>
+        </div>
+        <div class="cs-box">
+          <p class="cs-h">新着のコラム</p>
+          <ul class="cs-rank cs-pick"><li><a href="zumen-okoshi.html"><img src="../../img/thumb-column-zumen-okoshi.jpg" alt="" width="80" height="45"><span>図面起こしとは？現物・手描き図面・組立図からCAD図面にする方法と費用の決まり方</span></a></li></ul>
+        </div>
+        <div class="cs-box">
+          <p class="cs-h">今日のおすすめコラム</p>
+          <ul class="cs-rank cs-pick" data-today-pick><li><a href="raspberry-pi-manufacturing.html"><img src="../../img/thumb-column-raspberry-pi.jpg" alt="" width="80" height="45"><span>ラズパイの製造業での使い方</span></a></li></ul>
+          <script src="../col-list.js?v=20261125" defer></script>
+        </div>
+        <div class="cs-box cm-wide">
+          <p class="cs-h">今日の現場のあるある</p>
+          <div class="aruaru" data-cat="genba"></div>
+          <script src="../aruaru.js?v=20261117" defer></script>
+        </div>
+        <script>
+        (function () {
+          document.currentScript.parentNode.addEventListener('click', function (e) {
+            var a = e.target.closest('a');
+            if (a && typeof gtag === 'function') gtag('event', 'side_click', { link: a.getAttribute('href'), place: 'bottom' });
+          });
+        })();
+        </script>
+        </div><!-- /col-more -->
+
         <!-- ◆記事下部：一覧に戻る＋関連記事 -->
         <div class="article-footer-nav">
           <p><a class="btn btn--outline" href="../index.html">← コラム一覧に戻る</a></p>
@@ -738,32 +771,15 @@
         </div>
 
       </div>
-      <aside class="col-side" aria-label="記事の案内">
-        <div class="cs-box">
-          <p class="cs-h">特集から探す</p>
-          <ul class="cs-hubs"><li><a href="../design/index.html"><b>自動化設備の設計ノート</b><span>強度計算・選定の方法と計算ツール</span></a></li><li><a href="../shikumi/index.html"><b>AIで作る 現場の仕組みノート</b><span>ラズパイとAIで現場の困りごとを解く</span></a></li><li><a href="../industries/index.html"><b>業種別デジタルツイン活用</b><span>金属加工・食品・樹脂成形など8業種</span></a></li></ul>
-          <p class="cs-pager"><a href="manufacturing-system-integration.html">‹ 前の記事</a><a class="cs-next" href="parts-discontinued-response.html">次の記事 ›</a></p>
-          <p class="cs-more"><a class="cs-sub" href="../index.html">コラム一覧</a></p>
-        </div>
+      <aside class="col-side" aria-label="ご相談の案内">
         <div class="cs-box cs-ask">
           <p class="cs-h">現場のお悩みのご相談</p>
           <p class="cs-ask-text">人手が足りない、設備が止まる、データが生かせていない、といった現場のお悩みを、整理するところからご相談いただけます（オンライン・全国対応）。</p>
+          <style>.cs-ask .cs-price{margin:0 0 8px!important;padding:8px 12px;background:#eef1f5;border-radius:4px;font-size:.82rem;line-height:1.5}.cs-ask .cs-price span{display:block}.cs-ask .cs-price small{font-size:.76rem;color:#5a6270}.cs-ask .cs-price b{display:block;text-align:right;color:var(--navy);font-size:1.1rem}.col-side .cs-price-btn{display:block;text-align:center;padding:8px 10px;font-size:.88rem;margin:0 0 8px;white-space:normal}</style>
+          <p class="cs-price"><span>ご相談・お見積り<small>（写真と寸法をお送りいただく場合）</small></span><b>無料</b></p>
+          <p class="cs-price"><span>伴走支援プログラム<small>（3ヶ月・1クール目）</small></span><b>600,000円〜</b></p>
+          <a class="btn btn--outline cs-price-btn" href="../../price.html">料金の詳細を見る</a>
           <a class="btn btn--fill cs-cta" href="../../contact-v2.html?topic=issues&amp;items=%E3%80%90%E7%8F%BE%E5%A0%B4%E3%81%AE%E3%81%8A%E6%82%A9%E3%81%BF%E3%81%AE%E7%9B%B8%E8%AB%87%E3%80%91">お悩みを相談する</a>
-          <p class="cs-ask-sub"><a href="../../price.html">料金の目安 ›</a></p>
-        </div>
-        <div class="cs-box">
-          <p class="cs-h">新着のコラム</p>
-          <ul class="cs-rank cs-pick"><li><a href="zumen-okoshi.html"><img src="../../img/thumb-column-zumen-okoshi.jpg" alt="" width="80" height="45"><span>図面起こしとは？現物・手描き図面・組立図からCAD図面にする方法と費用の決まり方</span></a></li></ul>
-        </div>
-        <div class="cs-box">
-          <p class="cs-h">今日のおすすめコラム</p>
-          <ul class="cs-rank cs-pick" data-today-pick><li><a href="raspberry-pi-manufacturing.html"><img src="../../img/thumb-column-raspberry-pi.jpg" alt="" width="80" height="45"><span>ラズパイの製造業での使い方</span></a></li></ul>
-          <script src="../col-list.js?v=20261125" defer></script>
-        </div>
-        <div class="cs-box">
-          <p class="cs-h">今日の現場のあるある</p>
-          <div class="aruaru" data-cat="genba"></div>
-          <script src="../aruaru.js?v=20261117" defer></script>
         </div>
         <script>
         (function () {

@@ -737,6 +737,41 @@
         <!-- ◆サービスの詳細ページへ（キットの article_nav.py で入れ直す） -->
         <p class="svc-line">ラズパイを使った仕組みの試作をご依頼いただけます。<a href="../../shikumi-service.html">仕組みづくり・AIの料金を見る ›</a></p>
 
+        <!-- ◆記事の下の案内（特集の記事・新着・おすすめ・あるある。キットの article_nav.py で入れ直す） -->
+        <div class="col-more" aria-label="記事の案内">
+          <style>.col-more{--cs-blue:#2f80ed;margin:40px 0 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}@media (min-width:760px){.col-more{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.col-more .cm-wide{grid-column:1 / -1}}.col-more .cs-series{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.col-more .cs-rank a{height:100%}.col-more a{color:var(--ink)!important;text-decoration:none!important;border-bottom:0!important;background-image:none!important}.col-more .cs-pager a,.col-more .cs-more a{color:var(--ink-soft)!important}.col-more .cs-pager .cs-next{color:var(--cs-blue)!important}.col-more .cs-series a:hover,.col-more .cs-rank a:hover span{color:var(--cs-blue)!important}</style>
+        <div class="cs-box cm-wide">
+          <p class="cs-h">この特集の記事</p>
+          <div class="cs-card">
+            <ol class="cs-series"><li class="is-cur"><span>01 ラズパイの使い方</span></li><li><a href="manufacturing-genai-prompt.html">02 生成AIプロンプト</a></li><li><a href="control-panel-heat-countermeasures.html">03 制御盤の熱対策</a></li><li><a href="raspberry-pi-qr-code-reading.html">04 QRコードの読み取り</a></li><li><a href="plc-raspberry-pi-connection.html">05 PLCとの接続</a></li><li><a href="predictive-maintenance-iot.html">06 予知保全のIoT</a></li><li><a href="poka-yoke.html">07 ポカヨケ</a></li></ol>
+            <p class="cs-pager"><a class="cs-next" href="manufacturing-genai-prompt.html">次の記事 ›</a></p>
+          </div>
+          <p class="cs-more"><a class="cs-sub" href="../shikumi/index.html">現場の仕組みノート</a><a class="cs-sub" href="../index.html">コラム一覧</a></p>
+        </div>
+        <div class="cs-box">
+          <p class="cs-h">新着のコラム</p>
+          <ul class="cs-rank cs-pick"><li><a href="zumen-okoshi.html"><img src="../../img/thumb-column-zumen-okoshi.jpg" alt="" width="80" height="45"><span>図面起こしとは？現物・手描き図面・組立図からCAD図面にする方法と費用の決まり方</span></a></li></ul>
+        </div>
+        <div class="cs-box">
+          <p class="cs-h">今日のおすすめコラム</p>
+          <ul class="cs-rank cs-pick" data-today-pick><li><a href="raspberry-pi-manufacturing.html"><img src="../../img/thumb-column-raspberry-pi.jpg" alt="" width="80" height="45"><span>ラズパイの製造業での使い方</span></a></li></ul>
+          <script src="../col-list.js?v=20261125" defer></script>
+        </div>
+        <div class="cs-box cm-wide">
+          <p class="cs-h">今日の仕組みづくりのあるある</p>
+          <div class="aruaru" data-cat="shikumi"></div>
+          <script src="../aruaru.js?v=20261117" defer></script>
+        </div>
+        <script>
+        (function () {
+          document.currentScript.parentNode.addEventListener('click', function (e) {
+            var a = e.target.closest('a');
+            if (a && typeof gtag === 'function') gtag('event', 'side_click', { link: a.getAttribute('href'), place: 'bottom' });
+          });
+        })();
+        </script>
+        </div><!-- /col-more -->
+
         <!-- ◆記事下部：一覧に戻る＋関連記事 -->
         <div class="article-footer-nav">
           <p><a class="btn btn--outline" href="../shikumi/index.html">← 仕組みノートのまとめに戻る</a></p>
@@ -772,34 +807,15 @@
         </div>
 
       </div>
-      <aside class="col-side" aria-label="記事の案内">
-        <div class="cs-box">
-          <p class="cs-h">この特集の記事</p>
-          <div class="cs-card">
-            <ol class="cs-series"><li class="is-cur"><span>01 ラズパイの使い方</span></li><li><a href="manufacturing-genai-prompt.html">02 生成AIプロンプト</a></li><li><a href="control-panel-heat-countermeasures.html">03 制御盤の熱対策</a></li><li><a href="raspberry-pi-qr-code-reading.html">04 QRコードの読み取り</a></li><li><a href="plc-raspberry-pi-connection.html">05 PLCとの接続</a></li><li><a href="predictive-maintenance-iot.html">06 予知保全のIoT</a></li><li><a href="poka-yoke.html">07 ポカヨケ</a></li></ol>
-            <p class="cs-pager"><a class="cs-next" href="manufacturing-genai-prompt.html">次の記事 ›</a></p>
-          </div>
-          <p class="cs-more"><a class="cs-sub" href="../shikumi/index.html">現場の仕組みノート</a><a class="cs-sub" href="../index.html">コラム一覧</a></p>
-        </div>
+      <aside class="col-side" aria-label="ご相談の案内">
         <div class="cs-box cs-ask">
           <p class="cs-h">仕組みづくりのご相談</p>
           <p class="cs-ask-text">困っている一点の洗い出しから、試作・二重チェック・社内の方への研修までご相談いただけます（オンライン・全国対応）。</p>
+          <style>.cs-ask .cs-price{margin:0 0 8px!important;padding:8px 12px;background:#eef1f5;border-radius:4px;font-size:.82rem;line-height:1.5}.cs-ask .cs-price span{display:block}.cs-ask .cs-price small{font-size:.76rem;color:#5a6270}.cs-ask .cs-price b{display:block;text-align:right;color:var(--navy);font-size:1.1rem}.col-side .cs-price-btn{display:block;text-align:center;padding:8px 10px;font-size:.88rem;margin:0 0 8px;white-space:normal}</style>
+          <p class="cs-price"><span>試作・現場での確かめ<small>（手順書づくりまで・機材費は実費）</small></span><b>200,000円〜</b></p>
+          <p class="cs-price"><span>社内研修<small>（半日）</small></span><b>100,000円〜</b></p>
+          <a class="btn btn--outline cs-price-btn" href="../../price.html#shikumi">料金の詳細を見る</a>
           <a class="btn btn--fill cs-cta" href="../../contact-v2.html?topic=auto&amp;items=%E3%80%90%E4%BB%95%E7%B5%84%E3%81%BF%E3%81%A5%E3%81%8F%E3%82%8A%E3%81%AE%E7%9B%B8%E8%AB%87%E3%80%91">仕組みづくりを相談する</a>
-          <p class="cs-ask-sub"><a href="../../price.html#shikumi">料金の目安 ›</a></p>
-        </div>
-        <div class="cs-box">
-          <p class="cs-h">新着のコラム</p>
-          <ul class="cs-rank cs-pick"><li><a href="zumen-okoshi.html"><img src="../../img/thumb-column-zumen-okoshi.jpg" alt="" width="80" height="45"><span>図面起こしとは？現物・手描き図面・組立図からCAD図面にする方法と費用の決まり方</span></a></li></ul>
-        </div>
-        <div class="cs-box">
-          <p class="cs-h">今日のおすすめコラム</p>
-          <ul class="cs-rank cs-pick" data-today-pick><li><a href="raspberry-pi-manufacturing.html"><img src="../../img/thumb-column-raspberry-pi.jpg" alt="" width="80" height="45"><span>ラズパイの製造業での使い方</span></a></li></ul>
-          <script src="../col-list.js?v=20261125" defer></script>
-        </div>
-        <div class="cs-box">
-          <p class="cs-h">今日の仕組みづくりのあるある</p>
-          <div class="aruaru" data-cat="shikumi"></div>
-          <script src="../aruaru.js?v=20261117" defer></script>
         </div>
         <script>
         (function () {

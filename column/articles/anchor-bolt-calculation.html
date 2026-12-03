@@ -71,7 +71,7 @@
     "description": "アンカーボルトの引き抜き計算の方法を、計算例つきで解説します。設備が倒れる場合と柱の根元が曲げを受ける場合の求め方、あと施工アンカーの3つの壊れ方と許容荷重、ベースプレートの厚さの決め方まで。計算ツールつきです。",
     "image": "https://i-twin.co.jp/img/column-anchor-bolt.jpg",
     "datePublished": "2026-10-20",
-    "dateModified": "2026-10-28",
+    "dateModified": "2026-12-03",
     "inLanguage": "ja",
     "author": {
       "@type": "Person",
@@ -568,7 +568,7 @@
         </div>
 
         <!-- ◆5 -->
-        <h2>ベースプレートの厚さの決め方</h2>
+        <h2>ベースプレートの厚さの決め方｜アンカーボルトに引っぱられる側・押される側の曲げ</h2>
         <p>
           引張側のアンカーボルトは、ベースプレートを上に引っ張ります。板は、柱の面を根元とする片持ちの板のように曲がります。この曲げから、必要な厚さを求めます。
         </p>
@@ -617,7 +617,40 @@
           設備をのせる架台（計算例2）で同じ計算をすると、必要な厚さは約3.7mmです。ただし、計算上は薄くてよくても、溶接のサイズ（板厚以下が目安）や、ボルトを締めたときのゆがみを考えると、実際にはもっと厚い板を選びます<span class="need-check">（目安は社内基準による・要確認）</span>。
         </p>
         <p>
-          板が柔らかいと、板の端が床に当たって「てこ」のように働き、ボルトにかかる力が計算より大きくなることがあります（てこ作用）。どのくらい大きくなるかは、板の厚さ、ボルトの配置、柱やリブの硬さで変わります。この計算は、てこ作用を含んでいません。<strong>ベースプレートは、計算上の必要な厚さより、余裕をもった厚さにする</strong>のが基本です。
+          板が柔らかいと、板の端が床に当たって「てこ」のように働き、ボルトにかかる力が計算より大きくなることがあります（てこ作用）。どのくらい大きくなるかは、板の厚さ、ボルトの配置、柱やリブの硬さで変わります。この計算は、てこ作用による追加の力を含んでいません。板が十分に硬ければ問題になりにくいですが、板が大きく曲がる場合は、別に確かめます。<strong>ベースプレートは、計算上の必要な厚さより、余裕をもった厚さにする</strong>のが基本です。
+        </p>
+
+        <figure class="article-figure">
+          <img src="../../img/column-anchor-baseplate.jpg" alt="ベースプレートで確かめる3つの曲げ。引っぱられる側はボルトの力が45度に広がる幅で考え、押される側は床に押し返されて張り出しが曲がり、持ち上がりは板厚の3乗で効く" width="1376" height="768" loading="lazy">
+        </figure>
+
+        <h3>ボルトの力が届く幅で確かめる｜45°の広がり</h3>
+        <p>
+          上の計算では、プレートの幅 B の全部が曲げに効くとしました。実際には、ボルトの力は板の中を広がりながら柱の面へ伝わるので、効く幅はボルトのまわりに限られます。簡易な方法として、力が45°の角度で広がると<strong>仮定</strong>すると、柱の面で効く幅は「柱の面からボルトまでの距離 e の2倍」になります。45°の広がりは、効く幅を近似するための設計上の仮定で、実際の応力の分布そのものではありません。柱の形、ボルトの位置、板の端やとなりのボルトとの距離を図面で見て、広がる範囲が重ならないかを確かめます。
+        </p>
+        <p class="calc">
+          ボルト1本ぶんの曲げモーメント　M ＝ T × e<br>
+          効く幅　b ＝ 2 × e　（板の端やとなりのボルトに届くときは、そこまで）<br>
+          板の曲げ応力　σ ＝ 6 × M ÷（b × t²）<br>
+          <b>必要な厚さ　t ＝ √（3 × T ÷ 許容応力）</b>
+        </p>
+        <p>
+          最後の式は、b ＝ 2e を入れて整理したものです。e が式から消えるのは、e が長くなると曲げモーメントも効く幅も同じ割合で増えるためです。ただし、b が板の端やとなりのボルトで頭打ちになると、e が長いほど厚さが必要になります。
+        </p>
+        <p class="calc">
+          計算例3で確かめる（T ＝ 16,535 N：引張側の2本で均等に分けると仮定した1本あたりの力、e ＝ 25 mm、許容応力 163 MPa）<br>
+          b ＝ 2 × 25 ＝ 50 mm　（ボルトから板の端までは35mmなので、届かない）<br>
+          t ＝ √（3 × 16,535 ÷ 163）＝ <b>約17.4 mm → 19mm以上</b><br>
+          12mmの板のときの曲げ応力（弾性計算上の値）　6 × 413,375 ÷（50 × 12²）＝ 約344 MPa ＞ 163 MPa
+        </p>
+        <p>
+          344MPaは、板が弾性のまま曲がると仮定した計算上の値です。SS400の降伏点（約245MPa）を超えているため、実際には板が降伏して変形し、この応力がそのまま生じるわけではありません。「許容値を大きく超えるので、12mmでは足りない」と判断するための数字として使います。
+        </p>
+        <p>
+          全幅で考えると12mmで足りた板が、<strong class="mk">力が届く幅で考えると19mm必要</strong>になります。全幅をそのまま使うと、板厚を小さく見積もることがあります。どちらで計算したかを、計算書に書いておきます。
+        </p>
+        <p>
+          この計算では、2本のボルトがそれぞれ50mmの幅で、別々に板を曲げると考えています。ボルトが何本もあるとき、引張の力が均等に分かれるとは限りません。板の硬さ、ボルトの配置、リブの有無で分かれ方が変わるため、いちばん力のかかるボルトの値で確かめます。また、163MPaは板厚16mm以下のSS400の値（降伏点245MPa÷1.5）です。19mmの板では降伏点が235MPaになるので、同じ考え方では約157MPaです。この値で計算し直すと必要な厚さは約17.8mmで、19mmを選ぶ結論は変わりません。許容応力は使う基準と荷重の条件で変わるため、計算書には採用した値とその根拠を書いておきます。
         </p>
 
         <h3>床のコンクリートが押される力</h3>
@@ -625,12 +658,61 @@
           反対側では、プレートが床を押します。第2章の式と同じ仮定（押す力がまとまって働く）で、押す力を引張側のボルトの合計と柱の軸力の和とみなすと、計算例3では約36,400Nです。これを、プレートの端から柱の面までの帯（220×60mm）で受けると仮定すると、約2.8MPaになります。実際に床に当たる面積と押す力の分布は、プレートの変形で変わるため、これは概算です。床のコンクリートの許容値、床の厚さ、端からの距離、ひび割れは、別に確かめます<span class="need-check">（要確認）</span>。
         </p>
 
+        <h3>床に押される側の板の曲げ</h3>
+        <p>
+          押される側でも、板は曲がります。柱の面から外へ張り出した部分が、床から押し返されて上に曲げられるためです。押し返す力（反力）が張り出しの部分に均等にかかると考えると、幅1mmあたりの片持ちの板として計算できます。
+        </p>
+        <p class="calc">
+          床の反力（均等とみなす）　q ＝ 押す力 ÷ 当たる面積<br>
+          幅1mmあたりの曲げモーメント　M ＝ q × a² ÷ 2　（a：柱の面から板の端までの張り出し）<br>
+          <b>必要な厚さ　t ＝ a × √（3 × q ÷ 許容応力）</b>
+        </p>
+        <p class="calc">
+          計算例3で確かめる（q ＝ 36,400 ÷（220 × 60）＝ 約2.76 MPa、a ＝ 60 mm）<br>
+          t ＝ 60 × √（3 × 2.76 ÷ 163）＝ <b>約13.5 mm → 16mm以上</b>
+        </p>
+        <p>
+          柱に曲げがかかると、床の反力は均等にならず、力の大きさや向き、板が床に当たっている範囲によって分布が変わります。2.76MPaは平均の値で、反力が均等とみなせる場合の簡易な確認です。たとえば、反力が柱の面で0、板の端でいちばん大きくなる三角形の分布だとすると、根元の曲げモーメントは均等の場合の4/3倍になり、必要な厚さは約15.6mmです（16mmでぎりぎり足ります）。反力がさらに板の端に集まる場合は、もっと厚い板が必要になることがあります。許容応力を約157MPa（19mmの板の値）にすると、均等の場合でも約13.8mmです。
+        </p>
+        <p>
+          この例では、引っぱられる側（19mm）のほうが厳しいので、<strong>この簡易計算では19mmが目安</strong>です。最終的には、リブの有無や実際の反力の分布を考えて確かめます。また、引っぱられる側と押される側を別々に計算するのは、それぞれの曲げをつかむための方法です。実際の柱脚では、軸力・曲げ・せん断が同時にかかるため、組み合わせた状態での確認も必要です。
+        </p>
+
+        <h3>板がどれだけ曲がるか｜持ち上がりの量</h3>
+        <p>
+          強さが足りていても、板が大きく曲がると、ボルトのまわりで板が浮き、ナットのゆるみやガタの原因になります。効く幅を b ＝ 2e とした片持ちの板として、ボルトの位置にあたる板の先のたわみを求めます。これは板そのものの曲がりの概算で、柱脚全体の浮き上がりの量ではありません。ボルトの伸び、溶接部や柱の変形、床のコンクリートの変形は含みません。
+        </p>
+        <p class="calc">
+          持ち上がりの量　δ ＝ 2 × T × e² ÷（E × t³）　（E：鋼のヤング率 205,000 MPa）<br>
+          計算例3（19mmの板）　2 × 16,535 × 25² ÷（205,000 × 19³）＝ <b>約0.015 mm</b><br>
+          12mmの板にした場合　同じ式で　約0.058 mm
+        </p>
+        <p>
+          この式は、効く幅を一定の 2e とみなした概算です。45°の広がりをそのまま当てはめると、効く幅はボルトの位置で0、柱の面で 2e と変わります。この形で計算すると、たわみは一定幅の場合の約1.5倍になり、19mmで約0.022mm、12mmで約0.088mmです。
+        </p>
+        <p>
+          この例では、どちらもわずかです。ただし、<strong class="mk">持ち上がりは板厚の3乗に反比例し、e の2乗に比例</strong>します。ほかの条件が同じなら、板厚を半分にすると8倍、ボルトを柱から2倍離すと4倍になります（板の端やとなりのボルトで効く幅が頭打ちになる場合は、この割合のとおりにはなりません）。ボルトを柱から離して配置するときは、強さとあわせて確かめます。
+        </p>
+
+        <h3>リブがある・ボルトが角にあるときは、FEM解析で確かめる</h3>
+        <p>
+          ここまでの式は、板を柱の面から突き出した片持ちの板とみなす、簡易な計算です。柱とプレートの間にリブ（補強の板）がある場合や、ボルトが板の角にあって板が2辺・3辺で支えられる場合は、板の支え方が変わるため、単純な片持ちの式をそのまま使えないことがあります（リブの配置によっては、リブの間の板を別の形でモデル化できる場合もあります）。許容応力の値も、どの基準を使うかで変わります（建物の規準では、板の面外の曲げに別の値を使います）<span class="need-check">（要確認）</span>。
+        </p>
+        <p>
+          45°の広がりの式は、広がりが柱の面まではっきり届く場合の計算です。ボルトが板の角や端に近い場合や、柱の面が途切れている場合は使えません。また、次のことはこの章の計算に含みません。溶接部・アンカーボルト本体・床のコンクリートの押される強さ・グラウト（すき間を埋めるモルタル）は、それぞれ別に確かめます。くり返しの力による疲労、地震・風・動く力、板の局部的な座屈、ボルトのまわりが打ち抜かれる壊れ方も対象外です。
+        </p>
+        <p>
+          形が複雑なときや、計算書に根拠を残したいときは、板とリブを含めたFEM解析で、応力と曲がる量を確かめる方法があります。板が浮き上がる場合は、板と床が離れる動きを解析の条件に入れることが大切です（板の下面を全部固定すると、実際と違う結果になります）。アイツインでは、<a href="../../strength-service.html">手計算の強度計算（50,000円〜）と、FEM解析を含む計算（100,000円〜）</a>をお引き受けしています。
+        </p>
+
         <div class="chapter-sum">
           <p class="chapter-sum-title">この章のまとめ</p>
           <ul>
             <li>ベースプレートは、柱の面を根元とする片持ちの板として、必要な厚さを求める</li>
-            <li>ボルトを柱から離すほど、板の曲げは大きくなる</li>
+            <li>ボルトの力が届く幅は、45°の広がりを仮定して考える。全幅をそのまま使うと、板厚を小さく見積もることがある</li>
+            <li>押される側の張り出しの曲げと、板の持ち上がりの量も確かめる</li>
             <li>板が薄いと「てこ」の力でボルトの力が増える。計算より余裕をもった厚さにする</li>
+            <li>リブ付き・ボルトが角にある板は、簡易な式では合わないことがある。FEM解析で確かめる</li>
           </ul>
         </div>
 
@@ -1159,6 +1241,41 @@
         <!-- ◆サービスの詳細ページへ（キットの article_nav.py で入れ直す） -->
         <p class="svc-line">アンカーボルトの引き抜き計算をご依頼いただけます。<a href="../../strength-service.html">強度計算の外注の料金・お渡しするものを見る ›</a></p>
 
+        <!-- ◆記事の下の案内（特集の記事・新着・おすすめ・あるある。キットの article_nav.py で入れ直す） -->
+        <div class="col-more" aria-label="記事の案内">
+          <style>.col-more{--cs-blue:#2f80ed;margin:40px 0 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}@media (min-width:760px){.col-more{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.col-more .cm-wide{grid-column:1 / -1}}.col-more .cs-series{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.col-more .cs-rank a{height:100%}.col-more a{color:var(--ink)!important;text-decoration:none!important;border-bottom:0!important;background-image:none!important}.col-more .cs-pager a,.col-more .cs-more a{color:var(--ink-soft)!important}.col-more .cs-pager .cs-next{color:var(--cs-blue)!important}.col-more .cs-series a:hover,.col-more .cs-rank a:hover span{color:var(--cs-blue)!important}</style>
+        <div class="cs-box cm-wide">
+          <p class="cs-h">この特集の記事</p>
+          <div class="cs-card">
+            <ol class="cs-series"><li><a href="stand-strength-calculation.html">01 架台</a></li><li><a href="robot-stand-strength-calculation.html">02 ロボット架台</a></li><li><a href="weld-strength-calculation.html">03 溶接</a></li><li class="is-cur"><span>04 アンカー</span></li><li><a href="air-cylinder-selection.html">05 シリンダ</a></li><li><a href="conveyor-motor-selection.html">06 コンベア</a></li><li><a href="vacuum-pad-selection.html">07 真空パッド</a></li><li><a href="takt-time-calculation.html">08 タクトタイム</a></li><li><a href="stand-seismic-calculation.html">09 架台の耐震</a></li><li><a href="bolt-strength-calculation.html">10 ボルト</a></li><li><a href="robot-hand-gripping-force.html">11 把持力</a></li></ol>
+            <p class="cs-pager"><a href="weld-strength-calculation.html">‹ 前の記事</a><a class="cs-next" href="air-cylinder-selection.html">次の記事 ›</a></p>
+          </div>
+          <p class="cs-more"><a class="cs-sub" href="../design/index.html">設計の計算で探す</a><a class="cs-sub" href="../index.html">コラム一覧</a></p>
+        </div>
+        <div class="cs-box">
+          <p class="cs-h">新着のコラム</p>
+          <ul class="cs-rank cs-pick"><li><a href="zumen-okoshi.html"><img src="../../img/thumb-column-zumen-okoshi.jpg" alt="" width="80" height="45"><span>図面起こしとは？現物・手描き図面・組立図からCAD図面にする方法と費用の決まり方</span></a></li></ul>
+        </div>
+        <div class="cs-box">
+          <p class="cs-h">今日のおすすめコラム</p>
+          <ul class="cs-rank cs-pick" data-today-pick><li><a href="raspberry-pi-manufacturing.html"><img src="../../img/thumb-column-raspberry-pi.jpg" alt="" width="80" height="45"><span>ラズパイの製造業での使い方</span></a></li></ul>
+          <script src="../col-list.js?v=20261125" defer></script>
+        </div>
+        <div class="cs-box cm-wide">
+          <p class="cs-h">今日の設計のあるある</p>
+          <div class="aruaru" data-cat="design"></div>
+          <script src="../aruaru.js?v=20261117" defer></script>
+        </div>
+        <script>
+        (function () {
+          document.currentScript.parentNode.addEventListener('click', function (e) {
+            var a = e.target.closest('a');
+            if (a && typeof gtag === 'function') gtag('event', 'side_click', { link: a.getAttribute('href'), place: 'bottom' });
+          });
+        })();
+        </script>
+        </div><!-- /col-more -->
+
         <!-- ◆記事下部：一覧に戻る＋関連記事 -->
         <div class="article-footer-nav">
           <p><a class="btn btn--outline" href="../design/index.html">← 設計ノートのまとめページに戻る</a></p>
@@ -1194,15 +1311,7 @@
         </div>
 
       </div>
-      <aside class="col-side" aria-label="記事の案内">
-        <div class="cs-box">
-          <p class="cs-h">この特集の記事</p>
-          <div class="cs-card">
-            <ol class="cs-series"><li><a href="stand-strength-calculation.html">01 架台</a></li><li><a href="robot-stand-strength-calculation.html">02 ロボット架台</a></li><li><a href="weld-strength-calculation.html">03 溶接</a></li><li class="is-cur"><span>04 アンカー</span></li><li><a href="air-cylinder-selection.html">05 シリンダ</a></li><li><a href="conveyor-motor-selection.html">06 コンベア</a></li><li><a href="vacuum-pad-selection.html">07 真空パッド</a></li><li><a href="takt-time-calculation.html">08 タクトタイム</a></li><li><a href="stand-seismic-calculation.html">09 架台の耐震</a></li><li><a href="bolt-strength-calculation.html">10 ボルト</a></li><li><a href="robot-hand-gripping-force.html">11 把持力</a></li></ol>
-            <p class="cs-pager"><a href="weld-strength-calculation.html">‹ 前の記事</a><a class="cs-next" href="air-cylinder-selection.html">次の記事 ›</a></p>
-          </div>
-          <p class="cs-more"><a class="cs-sub" href="../design/index.html">設計の計算で探す</a><a class="cs-sub" href="../index.html">コラム一覧</a></p>
-        </div>
+      <aside class="col-side" aria-label="ご相談の案内">
         <div class="cs-box cs-ask">
           <p class="cs-h">計算・選定のご依頼</p>
           <p class="cs-ask-text">初めての条件や、調べる時間がないときは、アンカーボルトの引き抜き計算から計算書の作成までお引き受けします（オンライン・全国対応）。</p>
@@ -1211,20 +1320,6 @@
           <p class="cs-price"><span>FEM解析込み<small>（3Dモデルをいただける場合）</small></span><b>100,000円〜</b></p>
           <a class="btn btn--outline cs-price-btn" href="../../strength-service.html">料金の詳細を見る</a>
           <a class="btn btn--fill cs-cta" href="../../contact-v2.html?topic=design&amp;items=%E3%80%90%E8%A8%88%E7%AE%97%E3%81%AE%E4%BE%9D%E9%A0%BC%E3%80%91%E3%82%A2%E3%83%B3%E3%82%AB%E3%83%BC%E3%83%9C%E3%83%AB%E3%83%88%E3%81%AE%E5%BC%95%E3%81%8D%E6%8A%9C%E3%81%8D%E8%A8%88%E7%AE%97">計算を依頼する</a>
-        </div>
-        <div class="cs-box">
-          <p class="cs-h">新着のコラム</p>
-          <ul class="cs-rank cs-pick"><li><a href="zumen-okoshi.html"><img src="../../img/thumb-column-zumen-okoshi.jpg" alt="" width="80" height="45"><span>図面起こしとは？現物・手描き図面・組立図からCAD図面にする方法と費用の決まり方</span></a></li></ul>
-        </div>
-        <div class="cs-box">
-          <p class="cs-h">今日のおすすめコラム</p>
-          <ul class="cs-rank cs-pick" data-today-pick><li><a href="raspberry-pi-manufacturing.html"><img src="../../img/thumb-column-raspberry-pi.jpg" alt="" width="80" height="45"><span>ラズパイの製造業での使い方</span></a></li></ul>
-          <script src="../col-list.js?v=20261125" defer></script>
-        </div>
-        <div class="cs-box">
-          <p class="cs-h">今日の設計のあるある</p>
-          <div class="aruaru" data-cat="design"></div>
-          <script src="../aruaru.js?v=20261117" defer></script>
         </div>
         <script>
         (function () {
