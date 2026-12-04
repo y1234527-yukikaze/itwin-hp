@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<!--
+  アイツイン｜名刺のQRコードから開く紹介ページ（限定公開・2026-12-04）
+  ・検索に出さない（noindex, nofollow）。メニュー・ほかのページ・サイトマップ・robots.txt には載せない
+  ・URL は https://i-twin.co.jp/card/ で固定（名刺のQRに入るため変えない）。QRは ?utm_source=card&utm_medium=qr 付き
+  ・3Dの見本：同じフォルダの model.glb を差し替える（同じ名前で上書き）。軽さの目安は 2MB 以下
+  ・画像・動画：card/img/ に、下の各 img の src と同じ名前で置くと表示される（置かない間は枠ごと出ない）
+-->
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-56E7E0M452"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // アクセス解析：公開サイト以外（手元の確認）と、「?no_ga=1」で印を付けたブラウザからは送らない
+  (function () {
+    var off = !/^(www\.)?i-twin\.co\.jp$/.test(location.hostname);
+    try {
+      var m = location.search.match(/[?&]no_ga=([01])/);
+      if (m) { if (m[1] === '1') localStorage.setItem('itwin_no_ga', '1'); else localStorage.removeItem('itwin_no_ga'); }
+      if (localStorage.getItem('itwin_no_ga') === '1') off = true;
+    } catch (e) {}
+    if (off) window['ga-disable-G-56E7E0M452'] = true;
+  })();
+  gtag('js', new Date());
+  gtag('config', 'G-56E7E0M452');
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <title>物や場所を、そのまま3Dデータに｜株式会社アイツイン</title>
+  <meta name="description" content="株式会社アイツインの紹介ページです。物や場所を、そのまま3Dデータにします。">
+  <meta name="theme-color" content="#0d2b4e">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="preload" href="model.glb" as="fetch" type="model/gltf-binary" crossorigin>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <style>
+    :root{--navy:#0d2b4e;--orange:#d4691a;--orange-text:#b4560f;--ink:#1f2d3d;--sub:#5a6878;--bg:#f4f6f8;--line:#e3e8ee;--tint:#fdf3ea}
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;font-family:"Noto Sans JP",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.75;font-size:16px}
+    a{color:var(--navy)}
+    .wrap{max-width:560px;margin:0 auto;padding:0 18px}
+    header.top{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;max-width:560px;margin:0 auto}
+    header.top img{height:28px;width:auto;display:block}
+    header.top .tag{font-size:12px;color:var(--sub)}
+
+    /* 1. 3Dの見本とキャッチ */
+    .hero{background:var(--navy);color:#fff;padding:22px 0 26px}
+    .hero h1{font-size:25px;line-height:1.45;font-weight:900;margin:0 0 6px;letter-spacing:.02em}
+    .hero p.lead{margin:0 0 14px;font-size:15px;color:#d6dfe9}
+    .viewer{position:relative;background:#fff;border-radius:6px;overflow:hidden}
+    model-viewer{width:100%;height:340px;display:block;background:#f4f6f8;--poster-color:#f4f6f8;touch-action:pan-y}
+    .viewer .hint{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:13px;color:var(--sub);pointer-events:none}
+    .loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--sub);font-size:14px;background:#f4f6f8}
+    .loading .bar{width:60%;height:4px;background:#dfe5ec;border-radius:2px;overflow:hidden}
+    .loading .bar i{display:block;height:100%;width:0;background:var(--orange)}
+    .viewer.loaded .loading{display:none}
+    .hero .note{font-size:12px;color:#b7c4d3;margin:8px 0 0}
+
+    section{padding:28px 0}
+    section.alt{background:var(--bg)}
+    h2{font-size:20px;line-height:1.5;margin:0 0 6px;color:var(--navy);font-weight:700}
+    .sec-lead{margin:0 0 14px;color:var(--sub);font-size:14px}
+
+    /* 2. 業界別（開閉できる一覧） */
+    details{background:#fff;border:1px solid var(--line);border-radius:6px;margin:0 0 8px}
+    summary{list-style:none;cursor:pointer;padding:14px 44px 14px 16px;font-weight:700;font-size:16px;position:relative;min-height:52px}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:translateY(-70%) rotate(45deg)}
+    details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+    summary small{display:block;font-weight:400;font-size:13px;color:var(--sub)}
+    details ul{margin:0;padding:0 16px 14px 34px;font-size:15px}
+    details li{margin:0 0 4px}
+    .example{margin:4px 16px 16px;padding:12px 14px;background:var(--tint);border-radius:4px;font-size:14px}
+    .example b{color:var(--orange-text)}
+    .badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;line-height:1.3;border-radius:3px;background:#e8edf3;color:var(--navy);margin-left:6px;vertical-align:2px}
+
+    /* 3. 得意分野 */
+    .strong p{margin:0 0 12px}
+    .strong ul{margin:0;padding:0;list-style:none}
+    .strong li{background:#fff;border-radius:4px;padding:12px 14px;margin:0 0 8px;font-size:15px}
+    .strong li b{display:block;color:var(--navy)}
+    .strong li span{color:var(--sub);font-size:14px}
+
+    /* 4・5 */
+    .card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:0 0 10px}
+    .card h3{margin:0 0 4px;font-size:16px;color:var(--navy)}
+    .card p{margin:0;font-size:14px}
+    .card figure{margin:10px 0 0}
+    .card figure img,.card figure video{width:100%;height:auto;display:block;border-radius:4px;background:var(--bg)}
+
+    .btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 16px;border-radius:6px;font-weight:700;font-size:16px;text-decoration:none;margin:10px 0 0;text-align:center}
+    .btn.main{background:var(--navy);color:#fff}
+    .btn.sub{background:#fff;color:var(--navy);border:1px solid #b9c6d4}
+    button.btn{width:100%;border:0;font-family:inherit;cursor:pointer}
+
+    /* 6. 問い合わせ */
+    .contact dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
+    .contact dt{color:var(--sub)}
+    .contact dd{margin:0}
+    .contact .small{font-size:13px;color:var(--sub);margin:10px 0 0}
+    .share{margin-top:18px;padding:14px 16px;background:var(--tint);border-radius:6px;font-size:14px}
+    .share p{margin:0}
+    .share .copied{display:none;color:var(--orange-text);font-size:13px;margin-top:6px}
+    footer{padding:18px 0 30px;text-align:center;font-size:12px;color:var(--sub)}
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <a href="../index.html?utm_source=card&amp;utm_medium=referral" aria-label="アイツインのホームページへ"><img src="../itwin-logo.png" alt="アイツイン" width="605" height="153"></a>
+    <span class="tag">株式会社アイツイン</span>
+  </header>
+
+  <!-- ◆1 3Dの見本とキャッチコピー -->
+  <div class="hero">
+    <div class="wrap">
+      <h1>物や場所を、そのまま<br>3Dデータにする会社です</h1>
+      <p class="lead">部品から、設備、お店や建物まで。現物をはかって、3Dのデータにします。</p>
+      <div class="viewer" id="viewer">
+        <!-- 3Dの見本：model.glb を同じ名前で差し替える -->
+        <model-viewer id="mv" src="model.glb" alt="指で回せる3Dの見本" camera-controls touch-action="pan-y"
+          interaction-prompt="none" shadow-intensity="0.6" exposure="1.05" camera-orbit="35deg 70deg auto" loading="eager">
+          <div slot="progress-bar"></div>
+        </model-viewer>
+        <div class="loading" aria-live="polite"><span>3Dを読み込んでいます</span><span class="bar"><i id="bar"></i></span></div>
+        <div class="hint">指でなぞると回せます・2本指で拡大</div>
+      </div>
+      <p class="note">※ これは見本です。実際の3Dデータは、ご依頼の物や場所をはかって作ります。</p>
+    </div>
+  </div>
+
+  <!-- ◆2 業界別の使い方 -->
+  <section>
+    <div class="wrap">
+      <h2>こんな業界で、こう使えます</h2>
+      <p class="sec-lead">ご自分の業界を押すと、使い方が開きます。</p>
+
+      <details>
+        <summary>不動産<small>物件の案内・記録に</small></summary>
+        <ul>
+          <li>物件を3Dにして、遠方の方にも内見してもらう</li>
+          <li>間取りを3Dにして、広さや動線を伝える</li>
+          <li>空き家や古い物件の今の状態を、そのまま残す</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>建築・リフォーム<small>改修の前の下調べに</small></summary>
+        <ul>
+          <li>改修の前に、今の状態を3Dで記録する</li>
+          <li>図面のない建物の寸法を、3Dから確かめる</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>設計事務所・設計会社<small>はかる手間を減らす</small></summary>
+        <ul>
+          <li>現地の寸法を3Dでまとめて持ち帰る。はかり忘れがなくなる</li>
+          <li>図面のない部分を、3Dから図面にする</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>飲食<small>お店づくりと、味の引き継ぎに</small></summary>
+        <ul>
+          <li>店舗を3Dにして、レイアウト変更を試してみる</li>
+          <li>出店前の物件を3Dで確かめ、厨房や席の置き方を考える</li>
+        </ul>
+        <div class="example">
+          <b>例：飲食ワザノコシ</b><span class="badge">デモ</span><br>
+          ベテランの調理の手順と温度を記録して、新人でも同じ味に近づける手順書にする仕組みです。
+          <!-- 画像を置くときは card/img/wazanokoshi-food.jpg（置かない間は表示されない） -->
+          <figure style="margin:10px 0 0"><img src="img/wazanokoshi-food.jpg" alt="飲食ワザノコシのデモ画面" loading="lazy" style="width:100%;height:auto;display:block;border-radius:4px" onerror="this.closest('figure').remove()"></figure>
+        </div>
+      </details>
+
+      <details>
+        <summary>士業<small>司法書士・税理士など｜状態の記録に</small></summary>
+        <ul>
+          <li>相続や売却の前に、建物や設備の状態を3Dで残す</li>
+          <li>あとから「その時どうだったか」を、3Dで見返せる</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>金融・保険<small>見えにくい物を見える形に</small></summary>
+        <ul>
+          <li>担保の物件や、融資先の設備を3Dで見える形にする</li>
+          <li>現地に行けない方とも、同じ3Dを見ながら話せる</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>サービス・施設<small>ご案内と改装の記録に</small></summary>
+        <ul>
+          <li>施設を3Dにして、来る前に中の様子を見てもらう</li>
+          <li>改装の前と後を3Dで残し、比べる</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>イベント・展示会<small>会場の下見に</small></summary>
+        <ul>
+          <li>会場を3Dにして、ブースや機材の置き方を前もって試す</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- ◆3 一番の得意分野 -->
+  <section class="alt strong">
+    <div class="wrap">
+      <h2>一番の得意は、工場です</h2>
+      <p>もともと工場の出身なので、一番の得意は、機械や設備の3D化と、工場の省人化・自動化です。</p>
+      <ul>
+        <li><b>工場・設備の3D化</b><span>機械や設備を3Dにして、置き場所や改造を検討する</span></li>
+        <li><b>ロボット導入前の検討</b><span>入れる前に3Dの上で動かして、置けるか・届くかを確かめる</span></li>
+        <li><b>省人化・自動化</b><span>人手の足りない作業を、機械に任せる仕組みを考えて作る</span></li>
+      </ul>
+      <a class="btn sub" href="../index.html?utm_source=card&amp;utm_medium=referral">ホームページを見る</a>
+    </div>
+  </section>
+
+  <!-- ◆4 実績の例（追加しやすいように、カードを足すだけの作り） -->
+  <section>
+    <div class="wrap">
+      <h2>仕事の例</h2>
+      <p class="sec-lead">もっと知りたい方へ。実際にお渡ししている資料の見本です。</p>
+      <div class="card">
+        <h3>設備をのせる台の強度計算書（見本）</h3>
+        <p>台が重さに耐えられるかを計算し、ひと目で分かる色付きの資料にしたものです。</p>
+        <a class="btn sub" href="../column/reports/stand-report-sample.html">計算書の見本を見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ◆5 開発中のツール（画像・動画は card/img/ に同じ名前で置くと表示される） -->
+  <section class="alt">
+    <div class="wrap">
+      <h2>いま作っている道具</h2>
+      <p class="sec-lead">開発中のため、内容は変わることがあります。</p>
+      <div class="card">
+        <h3>平面の図面から3Dを作る道具<span class="badge">開発中</span></h3>
+        <p>平面（2D）の図面を読み込んで、3Dの形に起こします。</p>
+        <figure><img src="img/tool-2d-to-3d.jpg" alt="図面から3Dを作る道具の画面" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+      </div>
+      <div class="card">
+        <h3>過去の図面や資料を、すぐ探せる仕組み<span class="badge">デモ</span></h3>
+        <p>たまった図面や書類の中から、目当ての物をすぐ見つけられるようにします。</p>
+        <figure><img src="img/tool-search.jpg" alt="図面や資料を探す仕組みの画面" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ◆6 問い合わせ先 -->
+  <section class="contact">
+    <div class="wrap">
+      <h2>お問い合わせ</h2>
+      <dl>
+        <dt>会社名</dt><dd>株式会社アイツイン（i-TWIN）</dd>
+        <dt>代表</dt><dd>加瀬部 裕紀</dd>
+        <dt>所在地</dt><dd>山口県山口市</dd>
+      </dl>
+      <a class="btn main" href="../contact-v2.html?utm_source=card&amp;utm_medium=referral">お問い合わせフォーム</a>
+      <a class="btn sub" href="../index.html?utm_source=card&amp;utm_medium=referral">ホームページのトップへ</a>
+      <p class="small">お電話・メールは、お渡しした名刺の番号・アドレスへお気軽にどうぞ。</p>
+
+      <div class="share">
+        <p><b>3Dが役に立ちそうな方がいたら、このページを送ってください。</b></p>
+        <button class="btn main" type="button" id="shareBtn">このページを送る</button>
+        <p class="copied" id="copied">URLをコピーしました。メッセージに貼りつけて送れます。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>&copy; 株式会社アイツイン</footer>
+
+<script>
+  // 3Dの読み込み表示
+  (function () {
+    var mv = document.getElementById('mv'), bar = document.getElementById('bar'), box = document.getElementById('viewer'), touched = false;
+    mv.addEventListener('progress', function (e) { bar.style.width = Math.round(e.detail.totalProgress * 100) + '%'; if (e.detail.totalProgress >= 1) box.classList.add('loaded'); });
+    mv.addEventListener('load', function () { box.classList.add('loaded'); });
+    mv.addEventListener('error', function () { box.querySelector('.loading span').textContent = '3Dを表示できませんでした。通信の良い所で開き直してください。'; });
+    mv.addEventListener('camera-change', function (e) {
+      if (!touched && e.detail.source === 'user-interaction') { touched = true; if (window.gtag) gtag('event', 'card_model_touch'); }
+    });
+  })();
+  // 開いた業界を記録（どの業界の人が見たかの目安）
+  document.querySelectorAll('details').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open && window.gtag) gtag('event', 'card_industry_open', { industry: d.querySelector('summary').firstChild.textContent.trim() });
+    });
+  });
+  // このページを送る（紹介用。名刺のQRとは別の印を付ける）
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var url = 'https://i-twin.co.jp/card/?utm_source=card&utm_medium=share';
+    if (window.gtag) gtag('event', 'card_share');
+    if (navigator.share) {
+      navigator.share({ title: '物や場所を、そのまま3Dデータにする会社｜アイツイン', url: url }).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function () { document.getElementById('copied').style.display = 'block'; });
+    }
+  });
+</script>
+</body>
+</html>
