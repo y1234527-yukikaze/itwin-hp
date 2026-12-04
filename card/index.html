@@ -69,6 +69,13 @@
     section.alt{background:var(--bg)}
     h2{font-size:20px;line-height:1.5;margin:0 0 6px;color:var(--navy);font-weight:700}
     .sec-lead{margin:0 0 14px;color:var(--sub);font-size:14px}
+    .price .card h3 small{font-size:13px;font-weight:400;color:var(--sub);margin-left:8px}
+    .price table{width:100%;border-collapse:collapse;margin:6px 0 0;font-size:14px}
+    .price th,.price td{padding:9px 0;border-top:1px solid var(--line);text-align:left;font-weight:400;vertical-align:top}
+    .price td{text-align:right;font-weight:700;color:var(--navy);white-space:nowrap;padding-left:10px}
+    .price .price-tag{display:block;margin-top:6px;font-weight:700;color:var(--navy)}
+    .price-note{font-size:13px;color:var(--sub);margin:4px 0 0}
+    .tools-lead{margin:0 0 6px;font-weight:700;color:var(--navy)}
 
     /* 2. 業界別（開閉できる一覧） */
     details{background:#fff;border:1px solid var(--line);border-radius:6px;margin:0 0 8px}
@@ -89,6 +96,22 @@
     .strong li{background:#fff;border-radius:4px;padding:12px 14px;margin:0 0 8px;font-size:15px}
     .strong li b{display:block;color:var(--navy)}
     .strong li span{color:var(--sub);font-size:14px}
+    .strong .dt-line{margin:12px 0 0;font-weight:700;color:var(--navy)}
+
+    /* 飲食ワザノコシの動画（押すまで静止画） */
+    .yt{position:relative;display:block;width:100%;margin:10px 0 0;padding:0;border:0;border-radius:4px;overflow:hidden;background:#000;cursor:pointer;aspect-ratio:16/9}
+    .yt img{width:100%;height:100%;object-fit:cover;display:block}
+    .yt .play{position:absolute;left:50%;top:50%;width:64px;height:44px;margin:-22px 0 0 -32px;background:rgba(13,43,78,.88);border-radius:10px}
+    .yt .play::after{content:"";position:absolute;left:26px;top:12px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
+    .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .yt-cap{display:block;font-size:12px;color:var(--sub);margin-top:4px}
+
+    /* スキャンの機材 */
+    .scan figure{margin:0 0 14px}
+    .scan figure img{width:100%;max-width:240px;height:auto;display:block;margin:0 auto;border-radius:6px;background:var(--bg)}
+    .scan dl{margin:0}
+    .scan dt{font-weight:700;color:var(--navy);margin:0 0 2px}
+    .scan dd{margin:0 0 12px;font-size:15px}
 
     /* 4・5 */
     .card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:0 0 10px}
@@ -126,15 +149,15 @@
       <h1>物や場所を、そのまま<br>3Dデータにする会社です</h1>
       <p class="lead">部品から、設備、お店や建物まで。現物をはかって、3Dのデータにします。</p>
       <div class="viewer" id="viewer">
-        <!-- 3Dの見本：model.glb を同じ名前で差し替える -->
-        <model-viewer id="mv" src="model.glb" alt="指で回せる3Dの見本" camera-controls touch-action="pan-y"
-          interaction-prompt="none" shadow-intensity="0.6" exposure="1.05" camera-orbit="35deg 70deg auto" loading="eager">
+        <!-- 3Dの見本：今は当社ロゴの立体。スキャンした物ができたら model.glb を同じ名前で差し替える -->
+        <model-viewer id="mv" src="model.glb" alt="指で回せるアイツインのロゴ（3D）" camera-controls touch-action="pan-y"
+          interaction-prompt="none" shadow-intensity="0.6" exposure="1.0" tone-mapping="neutral" camera-orbit="28deg 78deg auto" loading="eager">
           <div slot="progress-bar"></div>
         </model-viewer>
         <div class="loading" aria-live="polite"><span>3Dを読み込んでいます</span><span class="bar"><i id="bar"></i></span></div>
         <div class="hint">指でなぞると回せます・2本指で拡大</div>
       </div>
-      <p class="note">※ これは見本です。実際の3Dデータは、ご依頼の物や場所をはかって作ります。</p>
+      <p class="note">※ これは当社のロゴを3Dにしたものです。実際の3Dデータは、ご依頼の物や場所をはかって作ります。</p>
     </div>
   </div>
 
@@ -178,8 +201,12 @@
         <div class="example">
           <b>例：飲食ワザノコシ</b><span class="badge">デモ</span><br>
           ベテランの調理の手順と温度を記録して、新人でも同じ味に近づける手順書にする仕組みです。
-          <!-- 画像を置くときは card/img/wazanokoshi-food.jpg（置かない間は表示されない） -->
-          <figure style="margin:10px 0 0"><img src="img/wazanokoshi-food.jpg" alt="飲食ワザノコシのデモ画面" loading="lazy" style="width:100%;height:auto;display:block;border-radius:4px" onerror="this.closest('figure').remove()"></figure>
+          <!-- デモ動画（YouTube 限定公開）。押すまでは静止画だけ読み込む -->
+          <button type="button" class="yt" id="ytFood" data-id="m_sSu59AIAQ" aria-label="飲食ワザノコシのデモ動画を再生">
+            <img src="https://i.ytimg.com/vi/m_sSu59AIAQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+            <span class="play" aria-hidden="true"></span>
+          </button>
+          <span class="yt-cap">押すと動画が再生されます</span>
         </div>
       </details>
 
@@ -226,27 +253,58 @@
         <li><b>ロボット導入前の検討</b><span>入れる前に3Dの上で動かして、置けるか・届くかを確かめる</span></li>
         <li><b>省人化・自動化</b><span>人手の足りない作業を、機械に任せる仕組みを考えて作る</span></li>
       </ul>
+      <p class="dt-line">デジタルツインで、作る前にシミュレーションできます。</p>
       <a class="btn sub" href="../index.html?utm_source=card&amp;utm_medium=referral">ホームページを見る</a>
     </div>
   </section>
 
-  <!-- ◆4 実績の例（追加しやすいように、カードを足すだけの作り） -->
-  <section>
+  <!-- ◆3-2 スキャンの機材（写真は card/img/scanner.jpg に置くと表示される。メーカー名・型番は書かない） -->
+  <section class="scan">
     <div class="wrap">
-      <h2>仕事の例</h2>
-      <p class="sec-lead">もっと知りたい方へ。実際にお渡ししている資料の見本です。</p>
+      <h2>この機材でスキャンします</h2>
+      <figure><img src="img/scanner.jpg" alt="当社の3Dスキャン機材" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+      <dl>
+        <dt>細かく撮るとき</dt>
+        <dd>精密モードで、約0.03mmまで。<br>髪の毛の太さの半分くらいの細かさです。</dd>
+        <dt>広く撮るとき</dt>
+        <dd>モードを切り替えると、設備や車のような大きな物も撮れます（目安：5mくらいまで）。<br>それより大きな設備や部屋は、何回かに分けて撮ったデータをつなぎ合わせて、ひとつの3Dにします。</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ◆4 いま提供しているサービス（料金は price.html の抜粋。料金表を変えたらここも合わせる） -->
+  <section class="alt price">
+    <div class="wrap">
+      <h2>いま提供しているサービス</h2>
+      <p class="sec-lead">料金表から一部をご紹介します。</p>
       <div class="card">
-        <h3>設備をのせる台の強度計算書（見本）</h3>
-        <p>台が重さに耐えられるかを計算し、ひと目で分かる色付きの資料にしたものです。</p>
-        <a class="btn sub" href="../column/reports/stand-report-sample.html">計算書の見本を見る</a>
+        <h3>3Dスキャン<small>3Dデータの納品まで</small></h3>
+        <table>
+          <tr><th>小さい部品（10cmくらいまで）</th><td>20,000円〜</td></tr>
+          <tr><th>部品・道具（30cmくらいまで）</th><td>30,000円〜</td></tr>
+          <tr><th>大きい部品（60cmくらいまで）</th><td>50,000円〜</td></tr>
+          <tr><th>設備ひとつ（2m×2mくらい）</th><td>150,000円〜</td></tr>
+          <tr><th>ライン・部屋全体</th><td>お見積り</td></tr>
+        </table>
       </div>
+      <div class="card">
+        <h3>3Dデータを、図面や3Dモデルに起こす</h3>
+        <p>スキャンしたデータから、設計に使える3Dモデルや図面を作ります。<span class="price-tag">ご相談</span></p>
+      </div>
+      <div class="card">
+        <h3>仕事を楽にする道具づくり</h3>
+        <p>困っている作業をお聞きして、その会社に合った仕組みを作ります。<span class="price-tag">ご相談無料</span></p>
+      </div>
+      <p class="price-note">※ 金額は税別です。ご相談とお見積りは無料です。</p>
+      <a class="btn sub" href="../price.html?utm_source=card&amp;utm_medium=referral#scan">料金表をすべて見る</a>
     </div>
   </section>
 
   <!-- ◆5 開発中のツール（画像・動画は card/img/ に同じ名前で置くと表示される） -->
-  <section class="alt">
+  <section>
     <div class="wrap">
       <h2>いま作っている道具</h2>
+      <p class="tools-lead">3Dだけでなく、仕事を楽にする道具も、その会社に合わせて作ります。</p>
       <p class="sec-lead">開発中のため、内容は変わることがあります。</p>
       <div class="card">
         <h3>平面の図面から3Dを作る道具<span class="badge">開発中</span></h3>
@@ -258,11 +316,16 @@
         <p>たまった図面や書類の中から、目当ての物をすぐ見つけられるようにします。</p>
         <figure><img src="img/tool-search.jpg" alt="図面や資料を探す仕組みの画面" loading="lazy" onerror="this.closest('figure').remove()"></figure>
       </div>
+      <div class="card">
+        <h3>お困りごとはありませんか？</h3>
+        <p>当てはまる項目にチェックするだけで、ご相談の内容がまとまります。お悩みを解決できるかもしれません。</p>
+        <a class="btn sub" href="../index.html?utm_source=card&amp;utm_medium=referral#issues">お困りごとチェックリストを見る</a>
+      </div>
     </div>
   </section>
 
   <!-- ◆6 問い合わせ先 -->
-  <section class="contact">
+  <section class="contact alt">
     <div class="wrap">
       <h2>お問い合わせ</h2>
       <dl>
@@ -275,7 +338,7 @@
       <p class="small">お電話・メールは、お渡しした名刺の番号・アドレスへお気軽にどうぞ。</p>
 
       <div class="share">
-        <p><b>3Dが役に立ちそうな方がいたら、このページを送ってください。</b></p>
+        <p><b>3Dにご興味がある方がいらっしゃったら、ぜひこのページを共有していただけると嬉しいです。</b></p>
         <button class="btn main" type="button" id="shareBtn">このページを送る</button>
         <p class="copied" id="copied">URLをコピーしました。メッセージに貼りつけて送れます。</p>
       </div>
@@ -299,6 +362,19 @@
   document.querySelectorAll('details').forEach(function (d) {
     d.addEventListener('toggle', function () {
       if (d.open && window.gtag) gtag('event', 'card_industry_open', { industry: d.querySelector('summary').firstChild.textContent.trim() });
+    });
+  });
+  // 動画：押したときだけ YouTube を読み込む
+  document.querySelectorAll('.yt').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.querySelector('iframe')) return;
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&playsinline=1&rel=0';
+      f.title = '飲食ワザノコシのデモ動画';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      b.appendChild(f);
+      if (window.gtag) gtag('event', 'card_video_play', { video: b.dataset.id });
     });
   });
   // このページを送る（紹介用。名刺のQRとは別の印を付ける）
