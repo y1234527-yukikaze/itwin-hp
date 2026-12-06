@@ -419,7 +419,7 @@ body.measure .page{display:block!important;position:absolute;left:-10000mm;top:0
       <table class="v"><tr><td>許容曲げ応力（参考値・SS400）</td><td class="n">245 ÷ 1.5 ≒ 163 MPa</td></tr></table>
       <h4><span class="sn">3</span>割り算する</h4>
       <div class="res"><span class="rl">板の曲げ</span><div class="bar"><span style="width:26%;background:var(--g)"></span></div><span>42.4 ÷ 163 ＝ 0.26</span><b>26%</b></div>
-      <p class="note">必要な厚さは約4.6mm（√(3T ÷ 163)）で、9mm で足ります。全幅 150mm で計算すると 17% と甘く出るため、効く幅で確かめます。ボルトは柱の角の斜め外にあり、てこ作用も含まない簡易な目安です。考え方は <a href="../articles/anchor-bolt-calculation.html#baseplate" target="_blank" rel="noopener">アンカーボルトの引き抜き計算（ベースプレートの厚さの決め方）</a>。</p>
+      <p class="note">必要な厚さは約4.6mm（√(3T ÷ 163)）。全幅 150mm で計算すると 17% と甘く出るため、効く幅で確かめます。ただしボルトは角パイプの角の斜め外にあり、広がった力を壁（3.2mm）と溶接がどこまで受けるかは確かめていないため、効く幅 50mm は甘めの場合があります（てこ作用も含みません）。考え方は <a href="../articles/anchor-bolt-calculation.html#baseplate" target="_blank" rel="noopener">アンカーボルトの引き抜き計算（ベースプレートの厚さの決め方）</a>。</p>
     </div>
   </div>
   <div class="pf"><span>設備架台 500kg（見本）</span><span>2026年11月</span><span class="no"></span></div>
@@ -432,13 +432,13 @@ body.measure .page{display:block!important;position:absolute;left:-10000mm;top:0
     <div class="ptext sm">
       <div class="baton"><span><small>受け取るもの</small>引張側のボルト2本 2,290 N ＋ 軸力 1,306 N</span><i>→</i><span><small>次に渡すもの</small>床（第7章・範囲外）</span></div>
       <h4><span class="sn">1</span>かかる力を出す（力 → 応力）</h4>
-      <div class="fx">C ＝ 2T ＋ N　　q ＝ C ÷ (B·a)　　σ ＝ 3q·a² ÷ t²<small>押す力はボルト2本の力と軸力の和。柱の面から板の端までの帯（150×50mm）で均等に受ける、幅1mmあたりの片持ちの板</small></div>
+      <div class="fx">C ＝ 2T ＋ N　　q ＝ C ÷ (B·a)　　σ ＝ 3q·a² ÷ t²<small>押す力はボルト2本の力と軸力の和。グラウトなしとし、柱の外側の帯（150×50mm）だけで均等に受ける、幅1mmあたりの片持ちの板</small></div>
       <table class="v"><tr><td>押す力 C</td><td class="n">2 × 1,145 ＋ 1,306 ＝ 3,596 N</td></tr><tr><td>床の反力 q</td><td class="n">3,596 ÷ (150 × 50) ≒ 0.48 MPa</td></tr><tr><td>幅1mmあたりの曲げ M</td><td class="n">0.48 × 50² ÷ 2 ≒ 599 N·mm</td></tr><tr><td>曲げ応力 σ</td><td class="n">6 × 599 ÷ 9² ＝ 44.4 MPa</td></tr></table>
       <h4><span class="sn">2</span>耐えられる値を決める</h4>
       <table class="v"><tr><td>許容曲げ応力（参考値）</td><td class="n">163 MPa（前のページと同じ）</td></tr></table>
       <h4><span class="sn">3</span>割り算する</h4>
       <div class="res"><span class="rl">板の曲げ</span><div class="bar"><span style="width:27%;background:var(--g)"></span></div><span>44.4 ÷ 163 ＝ 0.27</span><b>27%</b></div>
-      <p class="note">必要な厚さは約4.7mm。反力が板の端に寄る三角形の分布なら 59.2MPa（36%）。参考：板の持ち上がり δ ＝ 2Te² ÷ (E·t³) ≒ 0.010mm（判定には使いません）。板の色は大きいほうの割合（27%）で塗っています。</p>
+      <p class="note">必要な厚さは約4.7mm。押す力の合計を同じとして、反力が板の端に寄る三角形の分布なら 59.2MPa（36%）。参考：板の持ち上がり δ ＝ 2Te² ÷ (E·t³) ≒ 0.010mm（判定には使いません）。板の色は大きいほうの割合（27%）で塗っています。</p>
       <p class="note"><b>7. 床（範囲外）</b>　力のリレーのゴールは床です。床（スラブ）の強さは建物側の情報（厚さ・鉄筋など）が必要なため、この検証の範囲に含めていません。</p>
     </div>
   </div>
@@ -478,7 +478,7 @@ body.measure .page{display:block!important;position:absolute;left:-10000mm;top:0
         <li>たわみの目安：スパン/300（決めた目安）</li>
         <li>溶接の許容応力：75.4MPa（クレーン構造規格の許容応力の考え方で、降伏点 245MPa・引張強さ 400MPa と仮定した参考値。一般の設備架台に使える一律の値ではありません）</li>
         <li>アンカーの許容引張荷重：M12 長期 13.7kN（ある接着系アンカー・穿孔深さ 110mm の技術資料の参考値。施工条件で変わります）</li>
-        <li>ベースプレートの許容曲げ応力：163MPa（降伏点 245MPa ÷ 1.5。板厚16mm以下の SS400 の参考値）</li>
+        <li>ベースプレートの許容曲げ応力：163MPa（降伏点 245MPa ÷ 1.5。1.5 は説明用の安全率。板厚16mm以下の SS400）</li>
         <li>実案件では、用途に合った規準の値を使い、資料に明記します</li></ul></div>
       <div><h3>置いた仮定</h3><ul>
         <li>梁は両端で単純に支えられ、設備の重さは2本の梁の真ん中に集まってかかる</li>
@@ -489,10 +489,10 @@ body.measure .page{display:block!important;position:absolute;left:-10000mm;top:0
         <li>溶接はサイズ 3mm の全周溶接。溶接線は柱の外形で計算（角の丸みは無視）</li>
         <li>梁と柱のつなぎ目はピン接合として理想化（曲げを伝えない）</li>
         <li>アンカーは柱1本あたり M12 を4本・間隔 100mm。引張側の2本が均等に負担</li>
-        <li>ベースプレートは 150×150×9mm（SS400）。柱の面を根元とする片持ちの板とし、ボルトの力は45°で広がる。押される側の床の反力は均等</li></ul></div>
+        <li>ベースプレートは 150×150×9mm（SS400）。柱の面を根元とする片持ちの板とし、ボルトの力は45°で広がる。押される側はグラウトなしとし、柱の外側の帯だけで均等に受ける</li></ul></div>
       <div><h3>確かめていないこと</h3><ul>
         <li>溶接の品質と検査、くり返しの力による疲労</li>
-        <li>ベースプレートのてこ作用、2辺で支えられる形やリブ付きの詳しい確認（FEM）</li>
+        <li>ベースプレートのてこ作用、角の外のボルトから角パイプの壁・溶接への力の伝わり方（FEM）</li>
         <li>接合部の偏心、角パイプの局部変形</li>
         <li>アンカーの群体効果・へりあき・コンクリートの破壊、引張とせん断の組合せ</li>
         <li>床（スラブ）の強さ</li>
