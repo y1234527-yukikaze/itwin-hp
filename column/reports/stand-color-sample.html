@@ -133,6 +133,7 @@ body.measure .page{display:block!important;position:absolute;left:-10000mm;top:0
 
 /* ---------- 色付き資料の追加分（レポートの見た目に合わせる） */
 :root{--g:#2e9d5b;--y:#e0b020;--r:#d0402f;--gr:#aeb7c1}
+.ptext a{color:var(--acc)}
 #bar .mihon{background:var(--acc);color:#fff;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:700;white-space:nowrap}
 .v3{position:absolute;inset:0;touch-action:none;background:#f4f6f8}
 .v3 canvas{display:block;width:100%;height:100%;cursor:grab}
@@ -210,7 +211,7 @@ body.measure .page{display:block!important;position:absolute;left:-10000mm;top:0
   <div class="mihon">見本</div>
   <div class="cbox">
     <h1>強度検証 色付き資料</h1><div class="case">設備架台 500kg の強度検証</div><div class="rule"></div>
-    <table><tr><td>作成日</td><td>2026年11月</td></tr><tr><td>作成者</td><td>株式会社アイツイン</td></tr><tr><td>確かめた項目</td><td>曲げ・たわみ・座屈・溶接・ボルト</td></tr></table>
+    <table><tr><td>作成日</td><td>2026年11月</td></tr><tr><td>作成者</td><td>株式会社アイツイン</td></tr><tr><td>確かめた項目</td><td>曲げ・たわみ・座屈・溶接・ボルト・板厚</td></tr></table>
     <p class="lead">手計算の計算書に付ける資料です。力の流れに沿って上の部材から順に、部材ごとの計算値が上限・目安の何％かを色で示します。案件名・数値は説明用の例で、実在の案件ではありません。</p>
   </div>
   <div class="co"><b>株式会社アイツイン</b><br>i-TWIN Co., Ltd.</div>
@@ -235,7 +236,7 @@ body.measure .page{display:block!important;position:absolute;left:-10000mm;top:0
         <a data-go="3"><span class="n">3</span><span>梁と柱のつなぎ目<small>溶接</small></span><span class="pill pg">4%</span></a>
         <a data-go="4"><span class="n">4</span><span>柱（4本）<small>座屈・圧縮と曲げ</small></span><span class="pill pg">47%</span></a>
         <a data-go="5"><span class="n">5</span><span>柱の根元<small>溶接（全周）</small></span><span class="pill py">60%</span></a>
-        <a data-go="6"><span class="n">6</span><span>アンカーボルト<small>引き抜き</small></span><span class="pill pg">8%</span></a>
+        <a data-go="6"><span class="n">6</span><span>アンカーボルト・ベースプレート<small>引き抜き・板の曲げ</small></span><span class="pill pg">板 27%</span></a>
         <a data-go="6"><span class="n">7</span><span>床<small>受け止める</small></span><span class="pill pz">範囲外</span></a>
       </div>
       <b>どの部材も同じ3ステップ</b>
@@ -384,12 +385,12 @@ body.measure .page{display:block!important;position:absolute;left:-10000mm;top:0
   <div class="pf"><span>設備架台 500kg（見本）</span><span>2026年11月</span><span class="no"></span></div>
 </section>
 
-<section class="page slide" data-ch="6" data-n="6〜7. " data-c="アンカーボルト・床" data-t="アンカーボルトと床">
-  <div class="ph"><span class="ch">6. アンカーボルト　7. 床</span><span class="t">アンカーボルト（引き抜き）、床</span><img src="" data-logo alt=""></div>
+<section class="page slide" data-ch="6" data-n="6〜7. " data-c="アンカーボルト・ベースプレート・床" data-t="アンカーボルト（引き抜き）">
+  <div class="ph"><span class="ch">6. アンカーボルト・ベースプレート</span><span class="t">アンカーボルト（引き抜き）</span><img src="" data-logo alt=""></div>
   <div class="pb side">
     <div class="media"><div class="fig"><div class="im"><div class="v3" data-v="anchor"><button class="replay" type="button">もう一度動かす</button><span class="hint">ドラッグで回せます</span></div></div><div class="cap">柱の根元。アンカーボルトは柱1本あたり M12 を4本・間隔 100mm。矢印は根元の曲げで引き抜かれる側</div></div></div>
     <div class="ptext sm">
-      <div class="baton"><span><small>受け取るもの</small>根元の曲げ 294,300 N·mm・軸力 1,306 N・横の力 368 N</span><i>→</i><span><small>次に渡すもの</small>床（第7章・範囲外）</span></div>
+      <div class="baton"><span><small>受け取るもの</small>根元の曲げ 294,300 N·mm・軸力 1,306 N・横の力 368 N</span><i>→</i><span><small>次に渡すもの</small>ベースプレートの曲げへ（次のページ）</span></div>
       <h4><span class="sn">1</span>かかる力を出す</h4>
       <div class="fx">T ＝ (M − N × 50) ÷ (100 × 2)　　Q ＝ H ÷ 4<small>簡易計算の仮定：アンカー4本を 100mm 間隔の正方形に置き、引張側の2本が均等に負担する。軸力（押す力）の分は差し引く。ベースプレートの変形やてこ作用は考えない。横の力は4本で等分</small></div>
       <table class="v"><tr><td>引き抜き力（1本）T</td><td class="n">(294,300 − 1,306 × 50) ÷ 200 ＝ 約1,145 N</td></tr><tr><td>せん断力（1本）Q</td><td class="n">368 ÷ 4 ＝ 約92 N</td></tr></table>
@@ -399,7 +400,45 @@ body.measure .page{display:block!important;position:absolute;left:-10000mm;top:0
       <h4><span class="sn">3</span>割り算する</h4>
       <div class="res"><span class="rl">引き抜き</span><div class="bar"><span style="width:8%;background:var(--g)"></span></div><span>1,145 ÷ 13,700 ＝ 0.08</span><b>8%</b></div>
       <p class="note">この割合は、アンカーの引張荷重だけを比べたものです。13.7kN は引張の値なので、せん断（1本 約92 N）はこの値では判定できません。せん断と、引張とせん断の組合せは、使う製品の技術資料に従って確かめます。</p>
-      <p class="note"><b>ベースプレートの厚さ</b>　根元の曲げ、アンカーの配置、圧縮側の反力の分布、板の変形を考えて別途検討します。この資料には計算条件を示していないため、必要な板厚の数値は載せていません。</p>
+      <p class="note"><b>ベースプレートの厚さ</b>　この引き抜き力（1本 約1,145 N）を使って、次の2ページで確かめます。</p>
+    </div>
+  </div>
+  <div class="pf"><span>設備架台 500kg（見本）</span><span>2026年11月</span><span class="no"></span></div>
+</section>
+
+<section class="page slide" data-ch="6" data-n="6〜7. " data-c="アンカーボルト・ベースプレート・床" data-t="ベースプレート：引っぱられる側の曲げ">
+  <div class="ph"><span class="ch">6. アンカーボルト・ベースプレート</span><span class="t">ベースプレート：アンカーボルトに引っぱられる側の曲げ</span><img src="" data-logo alt=""></div>
+  <div class="pb side">
+    <div class="media"><div class="fig"><div class="im"><div class="v3" data-v="plate"><button class="replay" type="button">もう一度動かす</button><span class="hint">ドラッグで回せます</span></div></div><div class="cap">ベースプレート 150×150×9mm。点線は曲げの根元（柱の面）。濃い三角は、ボルトの力が45°で広がって届く範囲の目印です。動きは板の曲がりを大きく誇張したもの（実際は約0.01mm）</div></div></div>
+    <div class="ptext sm">
+      <div class="baton"><span><small>受け取るもの</small>引張側のボルト1本 1,145 N（前のページ）</span><i>→</i><span><small>次に渡すもの</small>押される側の板の曲げへ（次のページ）</span></div>
+      <h4><span class="sn">1</span>かかる力を出す（力 → 応力）</h4>
+      <div class="fx">M ＝ T × e　　σ ＝ 6M ÷ (b·t²)<small>柱の面を根元とする片持ちの板。ボルトの力は45°で広がり、柱の面で幅 b ＝ 2e に届くとする。板は 150×150×9mm（説明用の仮定）</small></div>
+      <table class="v"><tr><td>柱の面からボルトまで e</td><td class="n">(100 − 50) ÷ 2 ＝ 25 mm</td></tr><tr><td>効く幅 b</td><td class="n">2 × 25 ＝ 50 mm</td></tr><tr><td>板の曲げモーメント M</td><td class="n">1,145 × 25 ＝ 28,625 N·mm</td></tr><tr><td>曲げ応力 σ</td><td class="n">6 × 28,625 ÷ (50 × 9²) ＝ 42.4 MPa</td></tr></table>
+      <h4><span class="sn">2</span>耐えられる値を決める</h4>
+      <table class="v"><tr><td>許容曲げ応力（参考値・SS400）</td><td class="n">245 ÷ 1.5 ≒ 163 MPa</td></tr></table>
+      <h4><span class="sn">3</span>割り算する</h4>
+      <div class="res"><span class="rl">板の曲げ</span><div class="bar"><span style="width:26%;background:var(--g)"></span></div><span>42.4 ÷ 163 ＝ 0.26</span><b>26%</b></div>
+      <p class="note">必要な厚さは約4.6mm（√(3T ÷ 163)）で、9mm で足ります。全幅 150mm で計算すると 17% と甘く出るため、効く幅で確かめます。ボルトは柱の角の斜め外にあり、てこ作用も含まない簡易な目安です。考え方は <a href="../articles/anchor-bolt-calculation.html#baseplate" target="_blank" rel="noopener">アンカーボルトの引き抜き計算（ベースプレートの厚さの決め方）</a>。</p>
+    </div>
+  </div>
+  <div class="pf"><span>設備架台 500kg（見本）</span><span>2026年11月</span><span class="no"></span></div>
+</section>
+
+<section class="page slide" data-ch="6" data-n="6〜7. " data-c="アンカーボルト・ベースプレート・床" data-t="ベースプレート：押される側の曲げと、持ち上がり">
+  <div class="ph"><span class="ch">6. アンカーボルト・ベースプレート　7. 床</span><span class="t">ベースプレート：床に押される側の曲げと、持ち上がり</span><img src="" data-logo alt=""></div>
+  <div class="pb side">
+    <div class="media"><div class="fig"><div class="im"><div class="v3" data-v="plate2"><button class="replay" type="button">もう一度動かす</button><span class="hint">ドラッグで回せます</span></div></div><div class="cap">押される側。下からの矢印は床が押し返す力（均等とみなす）。点線は柱の面から板の端までの張り出し（a ＝ 50mm）。動きは板の曲がりを大きく誇張したもの</div></div></div>
+    <div class="ptext sm">
+      <div class="baton"><span><small>受け取るもの</small>引張側のボルト2本 2,290 N ＋ 軸力 1,306 N</span><i>→</i><span><small>次に渡すもの</small>床（第7章・範囲外）</span></div>
+      <h4><span class="sn">1</span>かかる力を出す（力 → 応力）</h4>
+      <div class="fx">C ＝ 2T ＋ N　　q ＝ C ÷ (B·a)　　σ ＝ 3q·a² ÷ t²<small>押す力はボルト2本の力と軸力の和。柱の面から板の端までの帯（150×50mm）で均等に受ける、幅1mmあたりの片持ちの板</small></div>
+      <table class="v"><tr><td>押す力 C</td><td class="n">2 × 1,145 ＋ 1,306 ＝ 3,596 N</td></tr><tr><td>床の反力 q</td><td class="n">3,596 ÷ (150 × 50) ≒ 0.48 MPa</td></tr><tr><td>幅1mmあたりの曲げ M</td><td class="n">0.48 × 50² ÷ 2 ≒ 599 N·mm</td></tr><tr><td>曲げ応力 σ</td><td class="n">6 × 599 ÷ 9² ＝ 44.4 MPa</td></tr></table>
+      <h4><span class="sn">2</span>耐えられる値を決める</h4>
+      <table class="v"><tr><td>許容曲げ応力（参考値）</td><td class="n">163 MPa（前のページと同じ）</td></tr></table>
+      <h4><span class="sn">3</span>割り算する</h4>
+      <div class="res"><span class="rl">板の曲げ</span><div class="bar"><span style="width:27%;background:var(--g)"></span></div><span>44.4 ÷ 163 ＝ 0.27</span><b>27%</b></div>
+      <p class="note">必要な厚さは約4.7mm。反力が板の端に寄る三角形の分布なら 59.2MPa（36%）。参考：板の持ち上がり δ ＝ 2Te² ÷ (E·t³) ≒ 0.010mm（判定には使いません）。板の色は大きいほうの割合（27%）で塗っています。</p>
       <p class="note"><b>7. 床（範囲外）</b>　力のリレーのゴールは床です。床（スラブ）の強さは建物側の情報（厚さ・鉄筋など）が必要なため、この検証の範囲に含めていません。</p>
     </div>
   </div>
@@ -420,9 +459,11 @@ body.measure .page{display:block!important;position:absolute;left:-10000mm;top:0
       <tr><td>柱</td><td>横ゆれ（参考）</td><td class="n">1.5 mm</td><td class="n">－</td><td class="n">－</td><td>－</td></tr>
       <tr><td>柱の根元</td><td>溶接（全周）</td><td class="n">45.2 MPa</td><td class="n">75.4 MPa</td><td class="n">60%</td><td><span class="pill py">50〜80％</span></td></tr>
       <tr><td>柱の根元</td><td>アンカーボルト（引き抜き）</td><td class="n">1,145 N</td><td class="n">13,700 N</td><td class="n">8%</td><td><span class="pill pg">50％未満</span></td></tr>
-      <tr><td>柱の根元</td><td>ベースプレートの厚さ</td><td class="n">別途検討</td><td class="n">－</td><td class="n">－</td><td>－</td></tr>
+      <tr><td>柱の根元</td><td>ベースプレート（引っぱられる側の曲げ）</td><td class="n">42.4 MPa</td><td class="n">163 MPa</td><td class="n">26%</td><td><span class="pill pg">50％未満</span></td></tr>
+      <tr><td>柱の根元</td><td>ベースプレート（押される側の曲げ）</td><td class="n">44.4 MPa</td><td class="n">163 MPa</td><td class="n">27%</td><td><span class="pill pg">50％未満</span></td></tr>
+      <tr><td>柱の根元</td><td>板の持ち上がり（参考）</td><td class="n">0.010 mm</td><td class="n">－</td><td class="n">－</td><td>－</td></tr>
     </table>
-    <p class="note">色の基準：50％未満 緑、50〜80％ 黄、80％以上 赤。割合は公開コラム「架台の強度計算の方法と例」「溶接の強度計算」「アンカーボルトの引き抜き計算」と同じ値で示しています。溶接とアンカーの割合は、単純化した計算モデルでの比で、実物の安全性を示すものではありません。</p>
+    <p class="note">色の基準：50％未満 緑、50〜80％ 黄、80％以上 赤。割合は公開コラム「架台の強度計算の方法と例」「溶接の強度計算」「アンカーボルトの引き抜き計算」と同じ値で示しています。ベースプレートは、この見本で追加した計算で、「アンカーボルトの引き抜き計算」と同じ方法です。溶接・アンカー・ベースプレートの割合は、単純化した計算モデルでの比で、実物の安全性を示すものではありません。</p>
   </div></div>
   <div class="pf"><span>設備架台 500kg（見本）</span><span>2026年11月</span><span class="no"></span></div>
 </section>
@@ -437,6 +478,7 @@ body.measure .page{display:block!important;position:absolute;left:-10000mm;top:0
         <li>たわみの目安：スパン/300（決めた目安）</li>
         <li>溶接の許容応力：75.4MPa（クレーン構造規格の許容応力の考え方で、降伏点 245MPa・引張強さ 400MPa と仮定した参考値。一般の設備架台に使える一律の値ではありません）</li>
         <li>アンカーの許容引張荷重：M12 長期 13.7kN（ある接着系アンカー・穿孔深さ 110mm の技術資料の参考値。施工条件で変わります）</li>
+        <li>ベースプレートの許容曲げ応力：163MPa（降伏点 245MPa ÷ 1.5。板厚16mm以下の SS400 の参考値）</li>
         <li>実案件では、用途に合った規準の値を使い、資料に明記します</li></ul></div>
       <div><h3>置いた仮定</h3><ul>
         <li>梁は両端で単純に支えられ、設備の重さは2本の梁の真ん中に集まってかかる</li>
@@ -446,10 +488,11 @@ body.measure .page{display:block!important;position:absolute;left:-10000mm;top:0
         <li>設備の当たり面は各梁の中央 100×50mm（図の説明用）</li>
         <li>溶接はサイズ 3mm の全周溶接。溶接線は柱の外形で計算（角の丸みは無視）</li>
         <li>梁と柱のつなぎ目はピン接合として理想化（曲げを伝えない）</li>
-        <li>アンカーは柱1本あたり M12 を4本・間隔 100mm。引張側の2本が均等に負担</li></ul></div>
+        <li>アンカーは柱1本あたり M12 を4本・間隔 100mm。引張側の2本が均等に負担</li>
+        <li>ベースプレートは 150×150×9mm（SS400）。柱の面を根元とする片持ちの板とし、ボルトの力は45°で広がる。押される側の床の反力は均等</li></ul></div>
       <div><h3>確かめていないこと</h3><ul>
         <li>溶接の品質と検査、くり返しの力による疲労</li>
-        <li>ベースプレートの板厚・変形とてこ作用</li>
+        <li>ベースプレートのてこ作用、2辺で支えられる形やリブ付きの詳しい確認（FEM）</li>
         <li>接合部の偏心、角パイプの局部変形</li>
         <li>アンカーの群体効果・へりあき・コンクリートの破壊、引張とせん断の組合せ</li>
         <li>床（スラブ）の強さ</li>
@@ -4451,7 +4494,7 @@ const go = id => goCh(CH[id]);
   lab("<b>梁</b>　曲げ 95%｜たわみ 37%", "var(--r)", new THREE.Vector3(-250, 860, 500), "ch-beam");
   lab("<b>柱</b>　組合せ 47%｜座屈 2%", "var(--g)", new THREE.Vector3(500, 520, 500), "ch-col");
   lab("<b>つなぎの梁</b>　確かめない", "var(--gr)", new THREE.Vector3(-500, 860, -120), "ch-load", true);
-  lab("<b>根元</b>　溶接 60%｜アンカー 8%", "var(--y)", new THREE.Vector3(-500, 20, 500), "ch-base");
+  lab("<b>根元</b>　溶接 60%｜板 27%｜アンカー 8%", "var(--y)", new THREE.Vector3(-500, 20, 500), "ch-base");
   lab("<b>梁と柱の溶接</b>　4%", "var(--g)", new THREE.Vector3(500, 790, -500), "ch-joint", true);
   lab("<b>設備</b>　500kg → 4,905 N", "#8e99a5", new THREE.Vector3(0, 1330, 0), "ch-load", true);
   // クリック（ドラッグと区別）
@@ -4556,6 +4599,57 @@ function baseScene(el, mode) {
 }
 baseScene(document.querySelector('[data-v="weld"]'), "weld");
 baseScene(document.querySelector('[data-v="anchor"]'), "anchor");
+
+// ---------- 6. ベースプレート（引っぱられる側・押される側の2ページ）
+function dashLine(a, b, color = 0x111827) {
+  const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a), new THREE.Vector3(...b)]), new THREE.LineDashedMaterial({color, dashSize: 8, gapSize: 5}));
+  l.computeLineDistances(); return l;
+}
+function plateScene(el, mode) {
+  const press = mode === "press";
+  const V = view(el, {cam: press ? [-380, 230, 420] : [330, 300, 430], target: [0, press ? 20 : 30, 0], min: 120, ref: 1.3});
+  const col = new THREE.Mesh(tubeGeo(160, "y", 1), mat(GRN, {transparent: true, opacity: 0.35})); col.position.y = 9 + 80; V.scene.add(col);
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(150, 9, 150, 30, 1, 30), mat(GRN)); plate.position.y = 4.5; V.scene.add(plate);
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(420, 420), new THREE.MeshBasicMaterial(press ? {color: 0xe6eaef, transparent: true, opacity: 0.55, depthWrite: false} : {color: 0xe6eaef}));
+  fl.rotation.x = -Math.PI / 2; fl.position.y = -0.5; V.scene.add(fl);
+  const nuts = [];
+  for (const x of [-50, 50]) for (const z of [-50, 50]) {
+    const c = !press && x > 0 ? dark(GRN) : 0xc7ced6;
+    const a = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, 80, 16), mat(c)); a.position.set(x, 9 + 40 - 55, z); V.scene.add(a);
+    const n = new THREE.Mesh(new THREE.CylinderGeometry(10, 10, 9, 6), mat(c)); n.position.set(x, 13.5, z); V.scene.add(n); if (x > 0) nuts.push(n);
+  }
+  const s = press ? -1 : 1, AMP = 14;
+  V.scene.add(dashLine([25 * s, 9.6, -75], [25 * s, 9.6, 75]));   // 曲げの根元（柱の面）
+  const bend = (x, a) => { const u = (x * s - 25) / 50; return u > 0 ? a * u * u : 0; };
+  const objs = [plate];
+  if (!press) {
+    for (const z of [-50, 50]) {   // 45°で広がる範囲（ボルトから柱の面へ）
+      const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(50, 9.7, z), new THREE.Vector3(25, 9.7, z + 25), new THREE.Vector3(25, 9.7, z - 25)]);
+      g.computeVertexNormals();
+      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({color: 0x17572f, side: THREE.DoubleSide})); V.scene.add(m); objs.push(m);
+    }
+    const ups = [];
+    for (const z of [-50, 50]) { const u = arrow([0, 1, 0], [50, 30, z], 120, 0x2e9d5b, 16, 10); V.scene.add(u); ups.push(u); }
+    V.tag("ボルト1本 1,145 N", new THREE.Vector3(95, 165, 0));
+    V.tag("効く幅 b ＝ 2e ＝ 50mm", new THREE.Vector3(40, 25, 110));
+    V.tag("柱の面（曲げの根元）", new THREE.Vector3(25, 30, -110));
+    const def = deformable(objs, (x, y, z, a) => [0, bend(x, a), 0]);
+    playOnce(el, V, k => { def(AMP * k); const d = bend(50, AMP * k); nuts.forEach(n => n.position.y = 13.5 + d); ups.forEach(u => u.position.y = 30 + d + 30 * k); });
+  } else {
+    V.scene.add(at(dashRect(50, 150, 9.7), -50, 0, 0));
+    const aN = arrow([0, -1, 0], [0, 232, 0], 55, 0xd4691a, 14, 9); V.scene.add(aN); V.tag("軸力 1,306 N", new THREE.Vector3(55, 215, 0));
+    const qs = [];
+    for (const x of [-68, -42]) for (const z of [-55, 0, 55]) { const u = arrow([0, 1, 0], [x, -95, z], 88, 0xd4691a, 14, 9); V.scene.add(u); qs.push(u); }
+    V.tag("床が押し返す力 q ≒ 0.48 MPa", new THREE.Vector3(-55, -115, 0));
+    V.tag("張り出し a ＝ 50mm", new THREE.Vector3(-60, 15, 140));
+    V.tag("柱の面（曲げの根元）", new THREE.Vector3(-25, 30, -110));
+    const def = deformable(objs, (x, y, z, a) => [0, bend(x, a), 0]);
+    playOnce(el, V, k => { def(AMP * k); qs.forEach(u => u.position.y = -95 + bend(u.position.x, AMP * k)); });
+  }
+  V.render();
+}
+plateScene(document.querySelector('[data-v="plate"]'), "pull");
+plateScene(document.querySelector('[data-v="plate2"]'), "press");
 {
   const el = document.querySelector('[data-v="joint"]');
   const V = view(el, {cam: [520, 420, 620], target: [0, 720, 0], min: 150, ref: 1.3});
