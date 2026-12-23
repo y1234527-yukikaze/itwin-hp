@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>図面から3D｜株式会社アイツイン</title>
+<title>かんたん 単品図面の3D変換｜株式会社アイツイン</title>
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -36,7 +36,7 @@ footer{margin-top:44px;background:var(--navy);color:#dbe4ee;padding:22px 0;font-
 <body>
 <header><div class="w"><img src="logo-white.png" alt="株式会社アイツイン">
 <h1>2D の図面を<wbr>入れると、<wbr>3D にします</h1>
-<p>DXF の三面図から、外形と穴を読み取って STEP を作る無料のツールです。計算はお使いのパソコンの中だけで行い、図面を外に送ることはありません。</p></div></header>
+<p>DXF の三面図から、外形と穴を読み取って STEP を作る無料のツールです。計算はお使いのパソコンの中だけで行い、図面を外に送ることはありません。起動した時に、新しい版があるかどうかだけをこのホームページで確かめます。</p></div></header>
 <div class="w shot"><img src="screen.jpg" alt="左に図面、右に 3D が並んだツールの画面" width="1440" height="860"></div>
 <main class="w">
 <section id="phone" hidden>
@@ -49,13 +49,13 @@ footer{margin-top:44px;background:var(--navy);color:#dbe4ee;padding:22px 0;font-
 <div class="btns"><a class="btn fill" id="get">ツールをダウンロード（約 175 MB）</a></div>
 <p id="soon" hidden>ただいま準備中です。</p>
 <ol>
-<li>ダウンロードした <b>zumen3d.zip</b> を開き、中の <b>図面から3D_セットアップ</b> をダブルクリックします。</li>
+<li>ダウンロードした <b>zumen3d.zip</b> を開き、中の <b>かんたん3D変換_セットアップ</b> をダブルクリックします。</li>
 <li>「インストール」を押します。1〜3 分ほどで終わります。管理者の権限は要りません。</li>
-<li>デスクトップの <b>図面から3D</b> を開き、「見本の図面で試す」を押すと、動きを確かめられます。</li>
+<li>デスクトップの <b>かんたん 単品図面の3D変換</b> を開き、「見本の図面で試す」を押すと、動きを確かめられます。</li>
 </ol>
 <div class="box"><p><b>「Windows によって PC が保護されました」と出た時</b></p>
 <p>このツールには、発行元を証明する電子署名がまだ付いていないため、この画面が出ることがあります。このページから入手した物であれば、「詳細情報」→「実行」で進めます。会社のパソコンでは、社内の決まりに従ってください。</p>
-<p class="s">zumen3d.zip の確認用の値（SHA-256）：<code id="sha">18f8503db56a4ad3c405d648f9b9ea2ff42a4ca12c3c694d5fe4b39a2369fc76</code></p></div>
+<p class="s">zumen3d.zip の確認用の値（SHA-256）：<code id="sha">c965db4cce49ea56b972b55669e1330d93ef6bda285eb1af2ca6351518e03971</code></p></div>
 </section>
 <section>
 <h2>向いている図面・動くパソコン</h2>
@@ -78,7 +78,7 @@ var FILE = "https://dl.i-twin.co.jp/zumen3d.zip";   // ツール本体（zumen3d
 var $ = function (i) { return document.getElementById(i) }, here = location.origin + location.pathname;
 if (FILE) $("get").href = FILE; else { $("get").hidden = true; $("soon").hidden = false }
 if (!/Windows/.test(navigator.userAgent)) $("phone").hidden = false;
-$("mail").href = "mailto:?subject=" + encodeURIComponent("図面から3D（パソコンで開く）") + "&body=" + encodeURIComponent(here);
+$("mail").href = "mailto:?subject=" + encodeURIComponent("かんたん 単品図面の3D変換（パソコンで開く）") + "&body=" + encodeURIComponent(here);
 $("copy").onclick = function () {
   navigator.clipboard.writeText(here).then(function () { $("msg").textContent = "コピーしました。" }, function () { $("msg").textContent = here });
 };
